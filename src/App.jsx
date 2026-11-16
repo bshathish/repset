@@ -13,49 +13,33 @@ const EnergyPage = lazy(() => import('@/pages/energy'))
 const ExercisesPage = lazy(() => import('@/pages/exercises'))
 const SettingsPage = lazy(() => import('@/pages/settings'))
 
-function Protected({ children }) {
-  const { user, loading } = useAuth()
-  if (loading) return <PageSpinner />
-  if (!user) return <Navigate to="/login" replace />
-  return children
-}
-
 function App() {
   const { user, loading } = useAuth()
 
+  if (loading) return <PageSpinner />
+
   return (
     <ErrorBoundary>
-      <Routes>
-        <Route
-          path="/login"
-          element={
-            loading ? (
-              <PageSpinner />
-            ) : user ? (
-              <Navigate to="/" replace />
-            ) : (
-              <Suspense fallback={<PageSpinner />}>
-                <LoginPage />
-              </Suspense>
-            )
-          }
-        />
-        <Route
-          element={
-            <Protected>
-              <AppShell />
-            </Protected>
-          }
-        >
-          <Route index element={<TodayPage />} />
-          <Route path="/history" element={<HistoryPage />} />
-          <Route path="/stats" element={<StatsPage />} />
-          <Route path="/energy" element={<EnergyPage />} />
-          <Route path="/exercises" element={<ExercisesPage />} />
-          <Route path="/settings" element={<SettingsPage />} />
-        </Route>
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <Suspense fallback={<PageSpinner />}>
+        <Routes>
+          {!user ? (
+            <>
+              <Route path="/" element={<LoginPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </>
+          ) : (
+            <Route element={<AppShell />}>
+              <Route index element={<TodayPage />} />
+              <Route path="history" element={<HistoryPage />} />
+              <Route path="stats" element={<StatsPage />} />
+              <Route path="energy" element={<EnergyPage />} />
+              <Route path="exercises" element={<ExercisesPage />} />
+              <Route path="settings" element={<SettingsPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Route>
+          )}
+        </Routes>
+      </Suspense>
     </ErrorBoundary>
   )
 }

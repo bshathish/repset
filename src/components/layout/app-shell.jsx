@@ -43,7 +43,7 @@ export function AppShell() {
             <div className="h-7 w-7 rounded bg-primary-container text-on-primary flex items-center justify-center text-[11px] font-bold tracking-wider">
               RS
             </div>
-            <span className="font-headline-sm tracking-tight">RepSet</span>
+            <span className="font-headline-sm tracking-tight">RepSets</span>
             <span className="hidden sm:inline-flex px-1.5 py-0.5 rounded bg-surface-container font-data-sm text-outline border border-outline-variant text-[10px]">
               v1.0
             </span>
@@ -138,7 +138,7 @@ export function AppShell() {
 
       <footer className="hidden md:block w-full border-t border-outline-variant bg-surface-container-low">
         <div className="max-w-[1120px] mx-auto px-8 py-4 flex items-center justify-between text-outline font-label-sm">
-          <span>RepSet Archival Training Log</span>
+          <span>RepSets Archival Training Log</span>
           <span>Local Precision · Zero Latency</span>
         </div>
       </footer>

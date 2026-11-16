@@ -1,4 +1,4 @@
--- RepSet schema — run this in Supabase SQL Editor once.
+-- RepSets schema — run this in Supabase SQL Editor once.
 -- Safe to re-run (uses IF NOT EXISTS where possible).
 
 create extension if not exists "pgcrypto";

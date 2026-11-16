@@ -1,4 +1,4 @@
-# RepSet — Setup Guide
+# RepSets — Setup Guide
 
 A minimalistic workout tracker. Log exercises, sets & reps, and whether you hit 10k steps.
 Built with **React + Vite + Tailwind v4 + Supabase + TanStack Query + Recharts + Framer Motion**.
@@ -13,7 +13,7 @@ npm install
 
 ## 2. Create a Supabase project
 
-1. Go to <https://supabase.com> → **New project** → name it (e.g. `repset`).
+1. Go to <https://supabase.com> → **New project** → name it (e.g. `repsets`).
 2. Wait ~1 minute for it to provision.
 3. Go to **Project Settings → API**. Copy:
    - **Project URL** → this is `VITE_SUPABASE_URL`

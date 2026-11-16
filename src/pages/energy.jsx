@@ -170,7 +170,7 @@ export default function EnergyPage() {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `repset-energy-${date}.json`
+    a.download = `repsets-energy-${date}.json`
     document.body.appendChild(a)
     a.click()
     a.remove()
