@@ -19,6 +19,7 @@ import {
   IconCalendar,
   IconChevronLeft,
   IconChevronRight,
+  IconDownload,
   IconDumbbell,
   IconFlame,
   IconFootsteps,
@@ -91,6 +92,91 @@ export default function EnergyPage() {
   const liftPct = expenditure ? Math.round((liftKcal / expenditure) * 100) : 0
   const stepPct = Math.max(0, 100 - bmrPct - liftPct)
 
+  const sevenDay = useSevenDayData(profile, bmr)
+
+  const handleExportJson = () => {
+    const payload = {
+      exported_at: new Date().toISOString(),
+      date,
+      profile: profile
+        ? {
+            full_name: profile.full_name ?? null,
+            sex: profile.sex ?? null,
+            birth_year: profile.birth_year ?? null,
+            height_cm: profile.height_cm ?? null,
+            weight_kg: profile.weight_kg ?? null,
+            body_fat_pct: profile.body_fat_pct ?? null,
+            activity_goal: profile.activity_goal ?? null,
+            intake_target_kcal: profile.intake_target_kcal ?? null,
+            effective_body_mass_kg: bodyMass,
+            bmr_method: method,
+            unit: profile.unit ?? 'kg',
+          }
+        : null,
+      today: {
+        expenditure: {
+          bmr_kcal: bmr,
+          lift_kcal: liftKcal,
+          step_kcal: stepKcal,
+          tdee_kcal: expenditure,
+          lift_sets: totalSets,
+          lift_minutes_est: liftMinutes,
+          lift_volume_kg: totalTonnageKg,
+          step_count: stepCount,
+          step_count_assumed_from_toggle: stepCountAssumed,
+          kcal_per_step: kcalPerStep,
+          met_lifting: LIFTING_MET,
+        },
+        intake: {
+          target_kcal: intakeTarget,
+          total_kcal: grossIntake,
+          macros_g: { protein: macros.p, carbs: macros.c, fat: macros.f },
+          macro_split_pct: split,
+          entries: entries.map((e) => ({
+            id: e.id,
+            time_of_day: e.time_of_day,
+            title: e.title,
+            note: e.note,
+            kcal: e.kcal,
+            protein_g: e.protein_g,
+            carbs_g: e.carbs_g,
+            fat_g: e.fat_g,
+            tag: e.tag,
+            created_at: e.created_at,
+          })),
+        },
+        net_kcal: net,
+      },
+      seven_day: sevenDay.map((d) => ({
+        date: d.date,
+        intake_kcal: d.intake_kcal,
+        bmr_kcal: d.bmr_kcal,
+        lift_kcal: d.lift_kcal,
+        step_kcal: d.step_kcal,
+        tdee_kcal: d.tdee_kcal,
+        net_kcal: d.net_kcal,
+      })),
+      calibration: {
+        lbm_formula: 'Weight × (1 - body_fat_pct/100)',
+        bmr_formulas: {
+          katch_mcardle: '370 + 21.6 × LBM_kg',
+          mifflin_st_jeor: '10 × weight_kg + 6.25 × height_cm - 5 × age ± sex_offset',
+        },
+        lifting_kcal_formula: 'MET × body_mass_kg × hours',
+        step_kcal_formula: '0.037 × (body_mass_kg / 78) × step_count',
+      },
+    }
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `repset-energy-${date}.json`
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 0)
+  }
+
   const now = new Date()
   const dateLabel = now.toLocaleDateString(undefined, {
     weekday: 'long',
@@ -148,6 +234,14 @@ export default function EnergyPage() {
               </button>
             </div>
           </Pending>
+          <Button
+            variant="outline"
+            onClick={handleExportJson}
+            title="Download today's intake + expenditure + 7-day data as JSON"
+          >
+            <IconDownload className="h-4 w-4" />
+            Export JSON
+          </Button>
           <Button
             variant="primary"
             onClick={() =>
@@ -424,7 +518,7 @@ export default function EnergyPage() {
             </div>
           </div>
 
-          <SevenDayEquilibrium profile={profile} bmr={bmr} />
+          <SevenDayEquilibrium days={sevenDay} />
         </section>
       </div>
 
@@ -526,14 +620,14 @@ function IntakeRow({ entry, onDelete, deleting }) {
   )
 }
 
-function SevenDayEquilibrium({ profile, bmr }) {
+function useSevenDayData(profile, bmr) {
   const today = todayISO()
   const start = useMemo(() => format(subDays(new Date(), 6), 'yyyy-MM-dd'), [])
   const { data: foodRange = [] } = useFoodEntriesRange(start, today)
   const { data: workoutsRange = [] } = useWorkoutsRange(start, today)
   const { data: stepsRange = [] } = useStepsRange(start, today)
 
-  const days = useMemo(() => {
+  return useMemo(() => {
     const intakeByDate = new Map()
     for (const f of foodRange) {
       intakeByDate.set(f.date, (intakeByDate.get(f.date) ?? 0) + (f.kcal ?? 0))
@@ -544,28 +638,40 @@ function SevenDayEquilibrium({ profile, bmr }) {
     }
     const stepByDate = new Map()
     for (const s of stepsRange) {
-      stepByDate.set(s.date, stepKcalFn(s.steps, profile))
+      // Same fallback as today's calc: hit_10k without an exact count = 10k
+      const count = s.steps ?? (s.hit_10k ? 10_000 : null)
+      stepByDate.set(s.date, stepKcalFn(count, profile))
     }
 
     const out = []
     for (let i = 6; i >= 0; i--) {
       const d = format(subDays(new Date(), i), 'yyyy-MM-dd')
       const intake = intakeByDate.get(d) ?? 0
-      const burn = bmr + (liftByDate.get(d) ?? 0) + (stepByDate.get(d) ?? 0)
-      const net = intake ? intake - burn : null
+      const lift = liftByDate.get(d) ?? 0
+      const step = stepByDate.get(d) ?? 0
+      const tdee = bmr + lift + step
+      const net = intake ? intake - tdee : null
       out.push({
         date: d,
         day: format(new Date(d), 'EEEEE'),
-        net,
+        intake_kcal: intake,
+        bmr_kcal: bmr,
+        lift_kcal: lift,
+        step_kcal: step,
+        tdee_kcal: tdee,
+        net_kcal: net,
         today: d === today,
       })
     }
     return out
   }, [foodRange, workoutsRange, stepsRange, today, bmr, profile])
+}
 
-  const weeklyNet = days.reduce((n, d) => n + (d.net ?? 0), 0)
-  const loggedDays = days.filter((d) => d.net != null).length
-  const maxAbs = Math.max(400, ...days.map((d) => Math.abs(d.net ?? 0)))
+function SevenDayEquilibrium({ days }) {
+
+  const weeklyNet = days.reduce((n, d) => n + (d.net_kcal ?? 0), 0)
+  const loggedDays = days.filter((d) => d.net_kcal != null).length
+  const maxAbs = Math.max(400, ...days.map((d) => Math.abs(d.net_kcal ?? 0)))
 
   return (
     <div className="bg-surface-container-lowest p-4 sm:p-5 rounded-xl border border-outline-variant flex flex-col gap-3">
@@ -588,13 +694,13 @@ function SevenDayEquilibrium({ profile, bmr }) {
       </div>
       <div className="grid grid-cols-7 gap-1.5 items-end h-28 bg-surface-container-low p-2.5 rounded-lg">
         {days.map((d, i) => {
-          const empty = d.net == null
-          const magnitude = empty ? 4 : Math.min(60, (Math.abs(d.net) / maxAbs) * 100)
+          const empty = d.net_kcal == null
+          const magnitude = empty ? 4 : Math.min(60, (Math.abs(d.net_kcal) / maxAbs) * 100)
           const tone = empty
             ? 'bg-surface-container'
             : d.today
             ? 'bg-primary-container ring-1 ring-primary-fixed'
-            : d.net < 0
+            : d.net_kcal < 0
             ? 'bg-secondary'
             : 'bg-surface-container-highest'
           return (
@@ -605,7 +711,7 @@ function SevenDayEquilibrium({ profile, bmr }) {
               <span
                 className={`font-data-sm text-[10px] ${d.today ? 'font-bold text-on-surface' : 'text-outline'}`}
               >
-                {empty ? '—' : d.net > 0 ? `+${d.net}` : d.net}
+                {empty ? '—' : d.net_kcal > 0 ? `+${d.net_kcal}` : d.net_kcal}
               </span>
               <div className={`w-full ${tone} rounded-t`} style={{ height: `${magnitude}%` }} />
               <span
