@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary": "#ffffff", "on-primary-container": "#ddedda", "on-tertiary": "#ffffff", "primary-container": "#5e6c5d", "secondary-container": "#ceee96", "on-tertiary-container": "#ffe1e6", "surface-container-highest": "#e6e2db", "surface-tint": "#546253", "on-primary-fixed": "#121e13", "surface-dim": "#dddad2", "secondary-fixed": "#ceee96", "surface-container-low": "#f7f3ec", "on-primary": "#ffffff", "primary-fixed-dim": "#bccbb9", "on-tertiary-fixed-variant": "#7e2545", "inverse-surface": "#31302c", "primary-fixed": "#d8e7d4", "surface": "#fdf9f1", "tertiary-fixed": "#ffd9e0", "surface-variant": "#e6e2db", "surface-container-lowest": "#ffffff", "secondary-fixed-dim": "#b3d17d", "tertiary-container": "#a94766", "surface-bright": "#fdf9f1", "error": "#ba1a1a", "inverse-on-surface": "#f4f0e9", "on-background": "#1c1c17", "inverse-primary": "#bccbb9", "background": "#fdf9f1", "on-error": "#ffffff", "on-surface": "#1c1c17", "on-secondary-fixed": "#131f00", "secondary": "#4d661f", "on-tertiary-fixed": "#3f001a", "on-secondary-container": "#536d24", "outline-variant": "#c4c8c0", "primary": "#465446", "tertiary": "#8b2f4e", "on-error-container": "#93000a", "outline": "#747872", "surface-container-high": "#ece8e0", "surface-container": "#f1ede6", "on-secondary-fixed-variant": "#364e06", "on-surface-variant": "#444842", "tertiary-fixed-dim": "#ffb1c4", "on-primary-fixed-variant": "#3d4a3d", "error-container": "#ffdad6" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-lg": "1.25rem", "margin-mobile": "1rem", "gutter-mobile": "0.75rem", "space-md": "0.75rem", "space-xl": "2rem", "space-xs": "0.25rem", "margin": "2rem", "gutter": "1rem", "space-sm": "0.5rem" }, "fontFamily": { "body-lg": ["Inter"], "data-md": ["JetBrains Mono"], "headline-md": ["Inter"], "label-md": ["Inter"], "data-sm": ["JetBrains Mono"], "headline-sm": ["Inter"], "data-lg": ["JetBrains Mono"], "label-sm": ["Inter"], "headline-lg-mobile": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "headline-lg": ["Inter"] }, "fontSize": { "body-lg": ["15px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "400" }], "data-md": ["14px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "500" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }], "data-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "headline-sm": ["16px", { "lineHeight": "22px", "letterSpacing": "-0.005em", "fontWeight": "600" }], "data-lg": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }], "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "body-md": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600" }] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface/95 backdrop-blur-md border-b border-outline-variant"><div class="h-14 max-w-[1120px] mx-auto px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><img alt="RepSet Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrAFM0AwaqGWqbXDmhz_f1FNP6Eo0DlW9LYSy2Q6XAtuW1XGvbQLUzPKU69fRA6E-YqtUI5gqVrohIvexn9nuF5yRsu8yX3wbYeoZMsF894xThFVY4Z43clF8IJAuti2RuwoIy7KPJvURhZxUDPru9YWoX_gEPf5xwNn9-xvpjoOyqe7uvELwW0A1n6h5Cr4NzMnrnuCLTuvdBqWlruHunTHzDMEuhK88goAEL0nlruR"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">RepSet</span><span class="px-space-xs py-0.5 rounded bg-surface-container font-data-sm text-data-sm text-outline border border-outline-variant">v1.0</span></div><nav class="flex items-center gap-space-xs" data-active-classes="bg-primary-fixed text-on-primary-fixed font-medium rounded-lg"><a class="px-space-md py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md transition-colors hover:bg-surface-container-high hover:text-on-surface" data-path="today" href="#">Today</a><a aria-current="page" class="px-space-md py-1.5 transition-colors bg-primary-fixed text-on-primary-fixed font-medium rounded-lg" data-path="history" href="#">History</a><a class="px-space-md py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md transition-colors hover:bg-surface-container-high hover:text-on-surface" data-path="stats" href="#">Stats</a><a class="px-space-md py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md transition-colors hover:bg-surface-container-high hover:text-on-surface" data-path="exercises" href="#">Exercises</a><a class="px-space-md py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md transition-colors hover:bg-surface-container-high hover:text-on-surface" data-path="settings" href="#">Settings</a></nav><div class="flex items-center gap-space-sm"><div class="flex items-center gap-space-xs px-space-sm py-1 rounded bg-secondary-fixed text-on-secondary-fixed border border-outline-variant"><span class="material-symbols-outlined text-[15px] leading-none text-secondary">check_circle</span><span class="font-data-sm text-data-sm tracking-tight">8,420 / 10k</span></div><div class="flex items-center gap-0.5 px-space-xs py-1 rounded bg-surface-container border border-outline-variant text-outline font-data-sm text-data-sm"><span class="text-[11px]">⌘</span><span>K</span></div><div class="flex items-center gap-1 cursor-pointer pl-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBy9fqyzeCksAVGCI_ae3X-TaMwSsQXDRF7s4SSPUY7I2okHryhAHCSo47mQTiTMIO2FGB2Tu9Hlfw9YuGNwk0TmQg3w4jz8NW80Q3Q9PjNvoaRemqbwT8VQ7NxiAN6AxnMiSnWsPXudesCQvnihyLKDNI-2MLbz3Eh9aNhg4R3bp7AAdsNdl8EwMaQKXZei7ZG_2CmwiPLZAtvVe6Ya_HsIGQmGac07xqcEpZf_0SO"/><span class="material-symbols-outlined text-[16px] text-outline">keyboard_arrow_down</span></div></div></div></header><main class="w-full pt-14 bg-surface min-h-screen"><div class="max-w-[1120px] mx-auto px-margin py-space-xl"><div class="flex flex-col w-full">
+<!-- Top Archive Header Bar -->
+<div class="flex flex-col md:flex-row md:items-end justify-between pb-space-lg mb-space-lg border-b border-outline-variant/60 gap-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs text-outline font-data-sm text-data-sm mb-1 uppercase tracking-wider">
+<span>ARCHIVE LEDGER</span>
+<span>/</span>
+<span>VOL. 24</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Workout History</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+        42 workouts logged in 2024 <span class="mx-1.5 text-outline">·</span> 84% 10k-step consistency
+      </p>
+</div>
+<!-- Month Nav & Filters -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Calendar Switcher -->
+<div class="flex items-center bg-surface-container rounded-lg px-1 py-1 border border-outline-variant shadow-sm">
+<button aria-label="Previous month" class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<span class="font-data-md text-data-md font-semibold px-space-sm text-on-surface select-none">
+          October 2024
+        </span>
+<button aria-label="Next month" class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+<!-- Quick Muscle Filter Pills -->
+<div class="flex items-center gap-1.5 p-1 bg-surface-container-low rounded-lg border border-outline-variant">
+<button class="px-space-sm py-1 rounded bg-surface text-on-surface font-label-md text-label-md shadow-sm border border-outline-variant" type="button">All</button>
+<button class="px-space-sm py-1 rounded text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-colors" type="button">Chest/Back</button>
+<button class="px-space-sm py-1 rounded text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-colors" type="button">Legs</button>
+<button class="px-space-sm py-1 rounded text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-colors" type="button">Shoulders/Arms</button>
+</div>
+</div>
+</div>
+<!-- Main Dual Column Workspace -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT COLUMN: 65% width (8 Cols on 12-grid) Month Grid -->
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<!-- Calendar Shell -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<!-- Days Header -->
+<div class="grid grid-cols-7 border-b border-outline-variant bg-surface-container-low text-center">
+<div class="py-2.5 font-label-sm text-label-sm text-outline uppercase tracking-wider">Mon</div>
+<div class="py-2.5 font-label-sm text-label-sm text-outline uppercase tracking-wider">Tue</div>
+<div class="py-2.5 font-label-sm text-label-sm text-outline uppercase tracking-wider">Wed</div>
+<div class="py-2.5 font-label-sm text-label-sm text-outline uppercase tracking-wider">Thu</div>
+<div class="py-2.5 font-label-sm text-label-sm text-outline uppercase tracking-wider">Fri</div>
+<div class="py-2.5 font-label-sm text-label-sm text-secondary uppercase font-semibold tracking-wider">Sat</div>
+<div class="py-2.5 font-label-sm text-label-sm text-secondary uppercase font-semibold tracking-wider">Sun</div>
+</div>
+<!-- 35-Day Matrix (October 2024 starts Tuesday) -->
+<div class="grid grid-cols-7 divide-x divide-y divide-outline-variant/60">
+<!-- Sep 30 (Previous month spill) -->
+<div class="min-h-[102px] p-2 bg-surface-container-low/40 text-outline-variant opacity-60 flex flex-col justify-between">
+<span class="font-data-sm text-data-sm">30</span>
+<div class="h-4"></div>
+</div>
+<!-- Oct 01 -->
+<div class="min-h-[102px] p-2 bg-surface-container-lowest hover:bg-surface-container-low/50 transition-colors flex flex-col justify-between cursor-pointer group">
+<div class="flex items-center justify-between">
+<span class="font-data-sm text-data-sm text-on-surface">01</span>
+<span class="inline-flex items-center text-[10px] font-data-sm text-secondary bg-secondary-fixed px-1 rounded">11.2k</span>
+</div>
+<div class="bg-surface-container p-1 rounded border border-outline-variant text-[11px] leading-tight">
+<p class="font-medium text-on-surface truncate">Push Intensity</p>
+<p class="text-outline font-data-sm text-[10px]">11.4k kg</p>
+</div>
+</div>
+<!-- Oct 02 -->
+<div class="min-h-[102px] p-2 bg-surface-container-lowest flex flex-col justify-between">
+<span class="font-data-sm text-data-sm text-outline">02</span>
+<span class="text-[10px] font-data-sm text-outline">8.1k</span>
+</div>
+<!-- Oct 03 -->
+<div class="min-h-[102px] p-2 bg-surface-container-lowest hover:bg-surface-container-low/50 transition-colors flex flex-col justify-between cursor-pointer">
+<div class="flex items-center justify-between">
+<span class="font-data-sm text-data-sm text-on-surface">03</span>
+<span class="inline-flex items-center text-[10px] font-data-sm text-secondary bg-secondary-fixed px-1 rounded">10.8k</span>
+</div>
+<div class="bg-surface-container p-1 rounded border border-outline-variant text-[11px] leading-tight">
+<p class="font-medium text-on-surface truncate">Pull & Arms</p>
+<p class="text-outline font-data-sm text-[10px]">13.2k kg</p>
+</div>
+</div>
+<!-- Oct 04 -->
+<div class="min-h-[102px] p-2 bg-surface-container-lowest flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-data-sm text-data-sm text-outline">04</span>
+<span class="inline-flex items-center text-[10px] font-data-sm text-secondary bg-secondary-fixed px-1 rounded">12.1k</span>
+</div>
+<span class="text-[10px] text-outline italic">Rest active</span>
+</div>
+<!-- Oct 05 -->
+<div class="min-h-[102px] p-2 bg-surface-container-lowest hover:bg-surface-container-low/50 transition-colors flex flex-col justify-between cursor-pointer">
+<div class="flex items-center justify-between">
+<span class="font-data-sm text-data-sm text-on-surface">05</span>
+<span class="inline-flex items-center text-[10px] font-data-sm text-secondary bg-secondary-fixed px-1 rounded">14.0k</span>
+</div>
+<div class="bg-surface-container p-1 rounded border border-outline-variant text-[11px] leading-tight">
+<p class="font-medium text-on-surface truncate">Squat Focus</p>
+<p class="text-outline font-data-sm text-[10px]">15.8k kg</p>
+</div>
+</div>
+<!-- Oct 06 -->
+<div class="min-h-[102px] p-2 bg-surface-container-lowest flex flex-col justify-between">
+<span class="font-data-sm text-data-sm text-outline">06</span>
+<span class="text-[10px] font-data-sm text-outline">6.4k</span>
+</div>
+<!-- Oct 07 -->
+<div class="min-h-[102px] p-2 bg-surface-container-lowest flex flex-col justify-between">
+<span class="font-data-sm text-data-sm text-outline">07</span>
+<span class="text-[10px] font-data-sm text-outline">9.2k</span>
+</div>
+<!-- Oct 08 -->
+<div class="min-h-[102px] p-2 bg-surface-container-lowest hover:bg-surface-container-low/50 transition-colors flex flex-col justify-between cursor-pointer">
+<div class="flex items-center justify-between">
+<span class="font-data-sm text-data-sm text-on-surface">08</span>
+<span class="inline-flex items-center text-[10px] font-data-sm text-secondary bg-secondary-fixed px-1 rounded">10.1k</span>
+</div>
+<div class="bg-surface-container p-1 rounded border border-outline-variant text-[11px] leading-tight">
+<p class="font-medium text-on-surface truncate">Upper Strength</p>
+<p class="text-outline font-data-sm text-[10px]">12.0k kg</p>
+</div>
+</div>
+<!-- Oct 09 -->
+<div class="min-h-[102px] p-2 bg-surface-container-lowest flex flex-col justify-between">
+<span class="font-data-sm text-data-sm text-outline">09</span>
+<span class="text-[10px] font-data-sm text-outline">7.8k</span>
+</div>
+<!-- Oct 10 -->
+<div class="min-h-[102px] p-2 bg-surface-container-lowest hover:bg-surface-container-low/50 transition-colors flex flex-col justify-between cursor-pointer">
+<div class="flex items-center justify-between">
+<span class="font-data-sm text-data-sm text-on-surface">10</span>
+<span class="inline-flex items-center text-[10px] font-data-sm text-secondary bg-secondary-fixed px-1 rounded">10.5k</span>
+</div>
+<div class="bg-surface-container p-1 rounded border border-outline-variant text-[11px] leading-tight">
+<p class="font-medium text-on-surface truncate">Deadlift + Hams</p>
+<p class="text-outline font-data-sm text-[10px]">16.4k kg</p>
+</div>
+</div>
+<!-- Oct 11 -->
+<div class="min-h-[102px] p-2 bg-surface-container-lowest flex flex-col justify-between">
+<span class="font-data-sm text-data-sm text-outline">11</span>
+<span class="text-[10px] font-data-sm text-outline">9.9k</span>
+</div>
+<!-- Oct 12 -->
+<div class="min-h-[102px] p-2 bg-surface-container-lowest hover:bg-surface-container-low/50 transition-colors flex flex-col justify-between cursor-pointer">
+<div class="flex items-center justify-between">
+<span class="font-data-sm text-data-sm text-on-surface">12</span>
+<span class="inline-flex items-center text-[10px] font-data-sm text-secondary bg-secondary-fixed px-1 rounded">13.3k</span>
+</div>
+<div class="bg-surface-container p-1 rounded border border-outline-variant text-[11px] leading-tight">
+<p class="font-medium text-on-surface truncate">Bench & Arms</p>
+<p class="text-outline font-data-sm text-[10px]">9.8k kg</p>
+</div>
+</div>
+<!-- Oct 13 -->
+<div class="min-h-[102px] p-2 bg-surface-container-lowest flex flex-col justify-between">
+<span class="font-data-sm text-data-sm text-outline">13</span>
+<span class="text-[10px] font-data-sm text-outline">8.5k</span>
+</div>
+<!-- Oct 14 to 17 -->
+<div class="min-h-[102px] p-2 bg-surface-container-lowest flex flex-col justify-between">
+<span class="font-data-sm text-data-sm text-outline">14</span>
+<span class="text-[10px] font-data-sm text-outline">9.1k</span>
+</div>
+<div class="min-h-[102px] p-2 bg-surface-container-lowest hover:bg-surface-container-low/50 transition-colors flex flex-col justify-between cursor-pointer">
+<div class="flex items-center justify-between">
+<span class="font-data-sm text-data-sm text-on-surface">15</span>
+<span class="inline-flex items-center text-[10px] font-data-sm text-secondary bg-secondary-fixed px-1 rounded">11.7k</span>
+</div>
+<div class="bg-surface-container p-1 rounded border border-outline-variant text-[11px] leading-tight">
+<p class="font-medium text-on-surface truncate">Hypertrophy A</p>
+<p class="text-outline font-data-sm text-[10px]">13.8k kg</p>
+</div>
+</div>
+<div class="min-h-[102px] p-2 bg-surface-container-lowest flex flex-col justify-between">
+<span class="font-data-sm text-data-sm text-outline">16</span>
+<span class="text-[10px] font-data-sm text-outline">10.0k</span>
+</div>
+<div class="min-h-[102px] p-2 bg-surface-container-lowest hover:bg-surface-container-low/50 transition-colors flex flex-col justify-between cursor-pointer">
+<div class="flex items-center justify-between">
+<span class="font-data-sm text-data-sm text-on-surface">17</span>
+<span class="inline-flex items-center text-[10px] font-data-sm text-secondary bg-secondary-fixed px-1 rounded">10.3k</span>
+</div>
+<div class="bg-surface-container p-1 rounded border border-outline-variant text-[11px] leading-tight">
+<p class="font-medium text-on-surface truncate">Legs Vol. II</p>
+<p class="text-outline font-data-sm text-[10px]">17.1k kg</p>
+</div>
+</div>
+<!-- Oct 18 to 20 -->
+<div class="min-h-[102px] p-2 bg-surface-container-lowest flex flex-col justify-between">
+<span class="font-data-sm text-data-sm text-outline">18</span>
+<span class="text-[10px] font-data-sm text-outline">8.9k</span>
+</div>
+<div class="min-h-[102px] p-2 bg-surface-container-lowest hover:bg-surface-container-low/50 transition-colors flex flex-col justify-between cursor-pointer">
+<div class="flex items-center justify-between">
+<span class="font-data-sm text-data-sm text-on-surface">19</span>
+<span class="inline-flex items-center text-[10px] font-data-sm text-secondary bg-secondary-fixed px-1 rounded">12.4k</span>
+</div>
+<div class="bg-surface-container p-1 rounded border border-outline-variant text-[11px] leading-tight">
+<p class="font-medium text-on-surface truncate">Back & Triceps</p>
+<p class="text-outline font-data-sm text-[10px]">11.9k kg</p>
+</div>
+</div>
+<div class="min-h-[102px] p-2 bg-surface-container-lowest flex flex-col justify-between">
+<span class="font-data-sm text-data-sm text-outline">20</span>
+<span class="text-[10px] font-data-sm text-outline">5.8k</span>
+</div>
+<!-- Oct 21 to 23 -->
+<div class="min-h-[102px] p-2 bg-surface-container-lowest flex flex-col justify-between">
+<span class="font-data-sm text-data-sm text-outline">21</span>
+<span class="text-[10px] font-data-sm text-outline">9.4k</span>
+</div>
+<div class="min-h-[102px] p-2 bg-surface-container-lowest hover:bg-surface-container-low/50 transition-colors flex flex-col justify-between cursor-pointer">
+<div class="flex items-center justify-between">
+<span class="font-data-sm text-data-sm text-on-surface">22</span>
+<span class="inline-flex items-center text-[10px] font-data-sm text-secondary bg-secondary-fixed px-1 rounded">11.0k</span>
+</div>
+<div class="bg-surface-container p-1 rounded border border-outline-variant text-[11px] leading-tight">
+<p class="font-medium text-on-surface truncate">Full Quad Deload</p>
+<p class="text-outline font-data-sm text-[10px]">10.2k kg</p>
+</div>
+</div>
+<div class="min-h-[102px] p-2 bg-surface-container-lowest flex flex-col justify-between">
+<span class="font-data-sm text-data-sm text-outline">23</span>
+<span class="text-[10px] font-data-sm text-outline">8.7k</span>
+</div>
+<!-- Oct 24: SELECTED ACTIVE CELL -->
+<div class="min-h-[102px] p-2 bg-surface-container-high/60 relative flex flex-col justify-between ring-2 ring-primary-container z-10">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1">
+<span class="w-5 h-5 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-data-sm text-[11px] font-semibold">24</span>
+</div>
+<span class="inline-flex items-center text-[10px] font-data-sm text-secondary bg-secondary-fixed px-1 rounded">10.2k</span>
+</div>
+<div class="bg-surface-container-lowest p-1.5 rounded border border-primary/30 shadow-sm text-[11px] leading-tight mt-1">
+<div class="flex items-center justify-between">
+<p class="font-semibold text-on-surface truncate">Upper Strength</p>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+</div>
+<p class="text-outline font-data-sm text-[10px] mt-0.5">4 ex · 14,820 kg</p>
+</div>
+</div>
+<!-- Oct 25 to 27 -->
+<div class="min-h-[102px] p-2 bg-surface-container-lowest flex flex-col justify-between">
+<span class="font-data-sm text-data-sm text-outline">25</span>
+<span class="text-[10px] font-data-sm text-outline">9.3k</span>
+</div>
+<div class="min-h-[102px] p-2 bg-surface-container-lowest hover:bg-surface-container-low/50 transition-colors flex flex-col justify-between cursor-pointer">
+<div class="flex items-center justify-between">
+<span class="font-data-sm text-data-sm text-on-surface">26</span>
+<span class="inline-flex items-center text-[10px] font-data-sm text-secondary bg-secondary-fixed px-1 rounded">13.1k</span>
+</div>
+<div class="bg-surface-container p-1 rounded border border-outline-variant text-[11px] leading-tight">
+<p class="font-medium text-on-surface truncate">Deadlift PR Day</p>
+<p class="text-outline font-data-sm text-[10px]">15.4k kg</p>
+</div>
+</div>
+<div class="min-h-[102px] p-2 bg-surface-container-lowest flex flex-col justify-between">
+<span class="font-data-sm text-data-sm text-outline">27</span>
+<span class="text-[10px] font-data-sm text-outline">7.2k</span>
+</div>
+<!-- Oct 28 to 31 -->
+<div class="min-h-[102px] p-2 bg-surface-container-lowest hover:bg-surface-container-low/50 transition-colors flex flex-col justify-between cursor-pointer">
+<div class="flex items-center justify-between">
+<span class="font-data-sm text-data-sm text-on-surface">28</span>
+<span class="inline-flex items-center text-[10px] font-data-sm text-secondary bg-secondary-fixed px-1 rounded">10.6k</span>
+</div>
+<div class="bg-surface-container p-1 rounded border border-outline-variant text-[11px] leading-tight">
+<p class="font-medium text-on-surface truncate">Legs Heavy</p>
+<p class="text-outline font-data-sm text-[10px]">16.0k kg</p>
+</div>
+</div>
+<div class="min-h-[102px] p-2 bg-surface-container-lowest flex flex-col justify-between">
+<span class="font-data-sm text-data-sm text-outline">29</span>
+<span class="text-[10px] font-data-sm text-outline">8.9k</span>
+</div>
+<div class="min-h-[102px] p-2 bg-surface-container-lowest hover:bg-surface-container-low/50 transition-colors flex flex-col justify-between cursor-pointer">
+<div class="flex items-center justify-between">
+<span class="font-data-sm text-data-sm text-on-surface">30</span>
+<span class="inline-flex items-center text-[10px] font-data-sm text-secondary bg-secondary-fixed px-1 rounded">11.4k</span>
+</div>
+<div class="bg-surface-container p-1 rounded border border-outline-variant text-[11px] leading-tight">
+<p class="font-medium text-on-surface truncate">Chest & Delts</p>
+<p class="text-outline font-data-sm text-[10px]">12.8k kg</p>
+</div>
+</div>
+<div class="min-h-[102px] p-2 bg-surface-container-lowest flex flex-col justify-between">
+<span class="font-data-sm text-data-sm text-outline">31</span>
+<span class="text-[10px] font-data-sm text-outline">9.0k</span>
+</div>
+<!-- Nov 01 to 03 next month fill -->
+<div class="min-h-[102px] p-2 bg-surface-container-low/40 text-outline-variant opacity-60 flex flex-col justify-between">
+<span class="font-data-sm text-data-sm">01</span>
+<div class="h-4"></div>
+</div>
+<div class="min-h-[102px] p-2 bg-surface-container-low/40 text-outline-variant opacity-60 flex flex-col justify-between">
+<span class="font-data-sm text-data-sm">02</span>
+<div class="h-4"></div>
+</div>
+<div class="min-h-[102px] p-2 bg-surface-container-low/40 text-outline-variant opacity-60 flex flex-col justify-between">
+<span class="font-data-sm text-data-sm">03</span>
+<div class="h-4"></div>
+</div>
+</div>
+</div>
+<!-- Monthly Cadence Footprint Chart / Mini Visual -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-outline">insights</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface uppercase tracking-wide">Volume Progression · October Weekly Tonnage</span>
+</div>
+<span class="font-data-sm text-data-sm text-outline">Total: 148,220 kg</span>
+</div>
+<!-- Minimalist Micro SVG Sparkline/Bar Chart -->
+<div class="h-20 w-full flex items-end justify-between gap-3 pt-2">
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+<span class="font-data-sm text-[10px] text-outline">34.2k</span>
+<div class="w-full bg-surface-container-high rounded-t h-[60%]"></div>
+<span class="font-label-sm text-[10px] text-outline">W1</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+<span class="font-data-sm text-[10px] text-outline">38.2k</span>
+<div class="w-full bg-surface-container-high rounded-t h-[75%]"></div>
+<span class="font-label-sm text-[10px] text-outline">W2</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+<span class="font-data-sm text-[10px] text-outline">42.8k</span>
+<div class="w-full bg-surface-container-high rounded-t h-[88%]"></div>
+<span class="font-label-sm text-[10px] text-outline">W3</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+<span class="font-data-sm text-[10px] font-semibold text-secondary">33.0k</span>
+<div class="w-full bg-primary-container rounded-t h-[65%]"></div>
+<span class="font-label-sm text-[10px] font-bold text-on-surface">W4</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end opacity-40">
+<span class="font-data-sm text-[10px] text-outline">Deload</span>
+<div class="w-full bg-surface-container rounded-t h-[30%]"></div>
+<span class="font-label-sm text-[10px] text-outline">W5</span>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: 35% width (4 Cols on 12-grid) Sticky Inspector Drawer -->
+<div class="lg:col-span-4 sticky top-20 flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest rounded-[10px] border border-outline-variant p-5 shadow-sm">
+<!-- Drawer Header with Timestamp -->
+<div class="border-b border-outline-variant/70 pb-space-md">
+<div class="flex items-center justify-between text-outline font-data-sm text-data-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-secondary">verified</span>
+<span>ENTRY #184</span>
+</div>
+<span>07:15 AM · 52 min</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-1.5 tracking-tight">
+            Thursday, Oct 24
+          </h2>
+<div class="flex flex-wrap items-center gap-2 mt-2">
+<!-- Goal Badge -->
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-data-sm text-data-sm font-medium">
+<span class="material-symbols-outlined text-[14px]">footprint</span>
+              10,240 steps (Goal met)
+            </span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+              Olympic Gym Soho
+            </span>
+</div>
+</div>
+<!-- Metric Stat Triptych -->
+<div class="grid grid-cols-3 gap-2 py-space-md border-b border-outline-variant/70 text-center">
+<div class="flex flex-col bg-surface-container-low p-2 rounded">
+<span class="font-label-sm text-label-sm text-outline">Volume</span>
+<span class="font-data-md text-data-md font-semibold text-on-surface mt-0.5">14,820 kg</span>
+</div>
+<div class="flex flex-col bg-surface-container-low p-2 rounded">
+<span class="font-label-sm text-label-sm text-outline">Total Sets</span>
+<span class="font-data-md text-data-md font-semibold text-on-surface mt-0.5">16 sets</span>
+</div>
+<div class="flex flex-col bg-tertiary-fixed/40 p-2 rounded">
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant">Records</span>
+<span class="font-data-md text-data-md font-semibold text-tertiary mt-0.5">1 PR</span>
+</div>
+</div>
+<!-- Exercise Breakdown Archive Log -->
+<div class="py-space-md flex flex-col gap-space-md border-b border-outline-variant/70">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-semibold text-outline uppercase tracking-wider">Executed Movements</span>
+<span class="font-data-sm text-data-sm text-outline">4 Exercises</span>
+</div>
+<!-- Exercise 1 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="font-data-sm text-data-sm font-semibold text-outline">1.</span>
+<span class="font-body-md text-body-md font-medium text-on-surface truncate">Barbell Bench Press</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-[10px]">Chest</span>
+</div>
+<!-- Sets Ribbon -->
+<div class="grid grid-cols-4 gap-1.5 font-data-sm text-data-sm text-on-surface-variant">
+<div class="bg-surface-container px-1.5 py-1 rounded text-center">90kg × 6</div>
+<div class="bg-surface-container px-1.5 py-1 rounded text-center">90kg × 6</div>
+<div class="bg-tertiary-fixed/50 text-on-tertiary-fixed-variant font-semibold px-1.5 py-1 rounded text-center border border-tertiary/20">92.5 × 5 ★</div>
+<div class="bg-surface-container px-1.5 py-1 rounded text-center">92.5 × 4</div>
+</div>
+</div>
+<!-- Exercise 2 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="font-data-sm text-data-sm font-semibold text-outline">2.</span>
+<span class="font-body-md text-body-md font-medium text-on-surface truncate">Incline Dumbbell Row</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-[10px]">Back</span>
+</div>
+<!-- Sets Ribbon -->
+<div class="grid grid-cols-4 gap-1.5 font-data-sm text-data-sm text-on-surface-variant">
+<div class="bg-surface-container px-1.5 py-1 rounded text-center">32kg × 10</div>
+<div class="bg-surface-container px-1.5 py-1 rounded text-center">32kg × 10</div>
+<div class="bg-surface-container px-1.5 py-1 rounded text-center">34kg × 8</div>
+<div class="bg-surface-container px-1.5 py-1 rounded text-center">34kg × 8</div>
+</div>
+</div>
+<!-- Exercise 3 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="font-data-sm text-data-sm font-semibold text-outline">3.</span>
+<span class="font-body-md text-body-md font-medium text-on-surface truncate">Overhead Cable Extension</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-[10px]">Triceps</span>
+</div>
+<!-- Sets Ribbon -->
+<div class="grid grid-cols-4 gap-1.5 font-data-sm text-data-sm text-on-surface-variant">
+<div class="bg-surface-container px-1.5 py-1 rounded text-center">25kg × 12</div>
+<div class="bg-surface-container px-1.5 py-1 rounded text-center">27.5 × 10</div>
+<div class="bg-surface-container px-1.5 py-1 rounded text-center">27.5 × 10</div>
+<div class="bg-surface-container px-1.5 py-1 rounded text-center">30kg × 8</div>
+</div>
+</div>
+<!-- Exercise 4 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="font-data-sm text-data-sm font-semibold text-outline">4.</span>
+<span class="font-body-md text-body-md font-medium text-on-surface truncate">Lateral Raises</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-[10px]">Shoulder</span>
+</div>
+<!-- Sets Ribbon -->
+<div class="grid grid-cols-4 gap-1.5 font-data-sm text-data-sm text-on-surface-variant">
+<div class="bg-surface-container px-1.5 py-1 rounded text-center">12kg × 15</div>
+<div class="bg-surface-container px-1.5 py-1 rounded text-center">12kg × 15</div>
+<div class="bg-surface-container px-1.5 py-1 rounded text-center">12kg × 14</div>
+<div class="bg-surface-container px-1.5 py-1 rounded text-center">14kg × 10</div>
+</div>
+</div>
+</div>
+<!-- Note snippet -->
+<div class="pt-space-sm pb-space-md text-on-surface-variant font-body-sm text-body-sm bg-surface-container-low/50 p-2.5 rounded mt-3 border border-outline-variant/40">
+<span class="font-medium text-on-surface">Athlete Log:</span> Bench set 3 felt crisp, paused with good bar path. Triceps slightly fatigued from heavy dips earlier in week.
+        </div>
+<!-- Action Drawer Footers -->
+<div class="flex items-center justify-between pt-space-md">
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+            Edit Workout
+          </button>
+<button class="px-2.5 py-1.5 rounded text-tertiary hover:bg-error-container/30 transition-colors font-label-md text-label-md flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+            Delete Workout
+          </button>
+</div>
+</div>
+<!-- Quick Export Archival Note -->
+<div class="flex items-center justify-between px-space-md py-2.5 bg-surface-container-low rounded-lg border border-outline-variant text-outline font-data-sm text-data-sm">
+<span>CSV Export Ready</span>
+<button class="text-on-surface font-medium hover:underline flex items-center gap-1" type="button">
+<span>ledger_oct24.csv</span>
+<span class="material-symbols-outlined text-[14px]">download</span>
+</button>
+</div>
+</div>
+</div>
+</div></div></main><footer class="w-full border-t border-outline-variant bg-surface-container-low py-space-lg"><div class="max-w-[1120px] mx-auto px-margin flex items-center justify-between text-outline font-label-sm text-label-sm"><span>RepSet Archival Training Log</span><span>Local Precision • Zero Latency</span></div></footer></body></html>

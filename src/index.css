@@ -1,0 +1,296 @@
+@import 'tailwindcss';
+
+@theme {
+  /* ---------- Brand (legacy + current) — kept for any residual use ---------- */
+  --color-primary: #5e6c5d;
+  --color-primary-50: #f4f6f3;
+  --color-primary-100: #e5ebe3;
+  --color-primary-200: #cbd5c8;
+  --color-primary-300: #a7b9a4;
+  --color-primary-400: #829680;
+  --color-primary-500: #5e6c5d;
+  --color-primary-600: #4a5649;
+  --color-primary-700: #3b453a;
+  --color-primary-800: #30372f;
+  --color-primary-900: #272c27;
+
+  --color-secondary: #8fac5c;
+  --color-secondary-50: #f5f9ec;
+  --color-secondary-100: #e7f0d1;
+  --color-secondary-200: #d0e2a8;
+  --color-secondary-300: #b2cc7a;
+  --color-secondary-400: #9bbd63;
+  --color-secondary-500: #8fac5c;
+  --color-secondary-600: #6d8847;
+  --color-secondary-700: #556a39;
+  --color-secondary-800: #445532;
+  --color-secondary-900: #39492c;
+
+  --color-tertiary: #a34261;
+  --color-tertiary-50: #fbf2f4;
+  --color-tertiary-100: #f6e5ea;
+  --color-tertiary-200: #ecc9d4;
+  --color-tertiary-300: #dca0b2;
+  --color-tertiary-400: #c67189;
+  --color-tertiary-500: #a34261;
+  --color-tertiary-600: #893650;
+  --color-tertiary-700: #6f2c41;
+  --color-tertiary-800: #5c2638;
+  --color-tertiary-900: #4e2231;
+
+  --color-success: #a7d3a3;
+  --color-warm: #bc8b63;
+  --color-blush: #ebbba3;
+  --color-ink: #332d2d;
+
+  --color-bg: #fafaf7;
+  --color-muted: #7a7872;
+
+  /* ---------- Linen & Iron tokens (Stitch design system) ---------- */
+  --color-surface: #fdf9f1;
+  --color-surface-dim: #dddad2;
+  --color-surface-bright: #fdf9f1;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f7f3ec;
+  --color-surface-container: #f1ede6;
+  --color-surface-container-high: #ece8e0;
+  --color-surface-container-highest: #e6e2db;
+  --color-surface-muted: #f4f4ef;
+  --color-surface-variant: #e6e2db;
+  --color-surface-tint: #546253;
+  --color-inverse-surface: #31302c;
+  --color-inverse-on-surface: #f4f0e9;
+
+  --color-on-surface: #1c1c17;
+  --color-on-surface-variant: #444842;
+  --color-on-background: #1c1c17;
+  --color-background: #fdf9f1;
+
+  --color-outline: #747872;
+  --color-outline-variant: #c4c8c0;
+  --color-border: #e8e8e2;
+  --color-border-strong: #d6d6ce;
+
+  --color-on-primary: #ffffff;
+  --color-primary-container: #5e6c5d;
+  --color-on-primary-container: #ddedda;
+  --color-primary-fixed: #d8e7d4;
+  --color-primary-fixed-dim: #bccbb9;
+  --color-on-primary-fixed: #121e13;
+  --color-on-primary-fixed-variant: #3d4a3d;
+  --color-inverse-primary: #bccbb9;
+
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #ceee96;
+  --color-on-secondary-container: #536d24;
+  --color-secondary-fixed: #ceee96;
+  --color-secondary-fixed-dim: #b3d17d;
+  --color-on-secondary-fixed: #131f00;
+  --color-on-secondary-fixed-variant: #364e06;
+
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #a94766;
+  --color-on-tertiary-container: #ffe1e6;
+  --color-tertiary-fixed: #ffd9e0;
+  --color-tertiary-fixed-dim: #ffb1c4;
+  --color-on-tertiary-fixed: #3f001a;
+  --color-on-tertiary-fixed-variant: #7e2545;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  /* ---------- Typography ---------- */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* ---------- Radii ---------- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  /* ---------- Shadows (subtle) ---------- */
+  --shadow-xs: 0 1px 2px 0 rgba(28, 28, 23, 0.04);
+  --shadow-sm: 0 1px 3px 0 rgba(28, 28, 23, 0.06), 0 1px 2px 0 rgba(28, 28, 23, 0.04);
+  --shadow-md: 0 4px 10px -2px rgba(28, 28, 23, 0.06), 0 2px 6px -2px rgba(28, 28, 23, 0.04);
+  --shadow-lg: 0 10px 30px -10px rgba(28, 28, 23, 0.12);
+}
+
+@layer base {
+  :root {
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    background: var(--color-surface);
+    color: var(--color-on-surface);
+  }
+
+  body {
+    font-size: 13px;
+    line-height: 1.55;
+    overscroll-behavior: none;
+  }
+
+  *::selection {
+    background: var(--color-secondary-fixed);
+    color: var(--color-on-secondary-fixed);
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--color-outline-variant);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--color-outline);
+    background-clip: content-box;
+    border: 2px solid transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary-container);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer utilities {
+  /* ---------- Linen & Iron typography scale ---------- */
+  .font-headline-lg {
+    font-family: var(--font-sans);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 38px;
+    letter-spacing: -0.02em;
+  }
+  .font-headline-lg-mobile {
+    font-family: var(--font-sans);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 32px;
+    letter-spacing: -0.015em;
+  }
+  .font-headline-md {
+    font-family: var(--font-sans);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+    letter-spacing: -0.01em;
+  }
+  .font-headline-sm {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+    letter-spacing: -0.005em;
+  }
+  .font-body-lg {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: -0.005em;
+  }
+  .font-body-md {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+  .font-body-sm {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+  }
+  .font-data-lg {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .font-data-md {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .font-data-sm {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+  .font-label-md {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.01em;
+  }
+  .font-label-sm {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 14px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ---------- Micro-animations ---------- */
+  .fade-in {
+    animation: fade-in 300ms ease-out both;
+  }
+  .slide-up {
+    animation: slide-up 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
