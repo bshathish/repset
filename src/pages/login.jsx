@@ -16,11 +16,7 @@ export default function LoginPage() {
               RS
             </div>
             <span className="font-headline-sm tracking-tight">RepSets</span>
-            <span className="px-1.5 py-0.5 rounded bg-surface-container font-data-sm text-outline border border-outline-variant text-[10px]">
-              v1.0
-            </span>
           </div>
-          <div className="font-label-sm text-outline hidden sm:block">Local Precision · Zero Latency</div>
         </div>
       </header>
 
@@ -63,7 +59,7 @@ export default function LoginPage() {
             <div className="w-full max-w-md bg-surface-container-lowest rounded-xl p-5 border border-outline-variant">
               {!hasSupabaseConfig ? (
                 <div className="mb-3 rounded border border-[color:var(--color-tertiary-200)] bg-tertiary-50 p-3 font-body-sm text-tertiary-700">
-                  Supabase isn't configured. Copy <code>.env.example</code> to <code>.env</code> and
+                  Authentication isn't configured. Copy <code>.env.example</code> to <code>.env</code> and
                   fill in <code>VITE_SUPABASE_URL</code> + <code>VITE_SUPABASE_PUBLISHABLE_KEY</code>.
                 </div>
               ) : null}
@@ -83,7 +79,7 @@ export default function LoginPage() {
               <div className="mt-3 flex items-center justify-between gap-2 text-outline font-label-sm">
                 <span className="flex items-center gap-1">
                   <IconVerified className="h-3.5 w-3.5 text-secondary" />
-                  Long-lived OAuth via Supabase
+                  Long-lived OAuth via Google
                 </span>
                 <span className="text-on-surface-variant font-data-sm">No passwords</span>
               </div>
@@ -109,9 +105,8 @@ export default function LoginPage() {
       </main>
 
       <footer className="w-full border-t border-outline-variant bg-surface-container-low">
-        <div className="max-w-[1120px] mx-auto px-4 md:px-8 py-4 flex items-center justify-between text-outline font-label-sm">
+        <div className="max-w-[1120px] mx-auto px-4 md:px-8 py-4 flex items-center text-outline font-label-sm">
           <span>RepSets Archival Training Log</span>
-          <span>Local Precision · Zero Latency</span>
         </div>
       </footer>
     </div>

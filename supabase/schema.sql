@@ -96,13 +96,54 @@ create table if not exists public.food_entries (
 );
 create index if not exists food_entries_user_date_idx on public.food_entries (user_id, date desc);
 
+-- CUSTOM FOODS (per-user food library used by the Dish Builder search)
+-- Mirrors the shape of the built-in FOODS entries in src/lib/food-db.js:
+--   kcal/protein/carbs/fat are "per 100 unit" when unit in ('g','ml'),
+--   or "per 1 unit" for piece/cup/tbsp/tsp.
+create table if not exists public.custom_foods (
+  id           uuid primary key default gen_random_uuid(),
+  user_id      uuid not null references auth.users(id) on delete cascade,
+  name         text not null,
+  aliases      text[] not null default '{}',
+  category     text,
+  unit         text not null default 'g'
+                 check (unit in ('g','piece','cup','tbsp','tsp','ml')),
+  kcal         numeric(6,2) not null check (kcal >= 0),
+  protein_g    numeric(6,2) not null default 0 check (protein_g >= 0),
+  carbs_g      numeric(6,2) not null default 0 check (carbs_g >= 0),
+  fat_g        numeric(6,2) not null default 0 check (fat_g >= 0),
+  piece_grams  numeric(7,2) check (piece_grams is null or piece_grams > 0),
+  default_qty  numeric(7,2) check (default_qty is null or default_qty > 0),
+  created_at   timestamptz not null default now(),
+  unique (name)
+);
+create index if not exists custom_foods_user_idx on public.custom_foods (user_id, name);
+create index if not exists custom_foods_name_idx on public.custom_foods (name);
+
+-- DAILY BIOMETRICS (one row per user per day; everything optional so partial logs are fine)
+create table if not exists public.daily_biometrics (
+  user_id         uuid not null references auth.users(id) on delete cascade,
+  date            date not null,
+  weight_kg       numeric(5,1) check (weight_kg is null or (weight_kg between 20 and 300)),
+  body_fat_pct    numeric(4,1) check (body_fat_pct is null or (body_fat_pct between 2 and 60)),
+  resting_hr_bpm  int          check (resting_hr_bpm is null or (resting_hr_bpm between 20 and 220)),
+  sleep_hours     numeric(3,1) check (sleep_hours is null or (sleep_hours between 0 and 24)),
+  soreness        int          check (soreness is null or (soreness between 1 and 5)),
+  mood            int          check (mood is null or (mood between 1 and 5)),
+  notes           text,
+  updated_at      timestamptz not null default now(),
+  primary key (user_id, date)
+);
+
 -- RLS
-alter table public.profiles     enable row level security;
-alter table public.workouts     enable row level security;
-alter table public.exercises    enable row level security;
-alter table public.sets         enable row level security;
-alter table public.daily_steps  enable row level security;
-alter table public.food_entries enable row level security;
+alter table public.profiles         enable row level security;
+alter table public.workouts         enable row level security;
+alter table public.exercises        enable row level security;
+alter table public.sets             enable row level security;
+alter table public.daily_steps      enable row level security;
+alter table public.food_entries     enable row level security;
+alter table public.custom_foods     enable row level security;
+alter table public.daily_biometrics enable row level security;
 
 -- Policies: a user may only read/write their own rows.
 drop policy if exists profiles_self on public.profiles;
@@ -127,4 +168,25 @@ create policy daily_steps_self on public.daily_steps
 
 drop policy if exists food_entries_self on public.food_entries;
 create policy food_entries_self on public.food_entries
+  for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- Custom foods are a shared library: any signed-in user can read every row
+-- and add their own, but only the creator can update or delete their rows.
+drop policy if exists custom_foods_self on public.custom_foods;
+drop policy if exists custom_foods_read_all on public.custom_foods;
+drop policy if exists custom_foods_insert_own on public.custom_foods;
+drop policy if exists custom_foods_update_own on public.custom_foods;
+drop policy if exists custom_foods_delete_own on public.custom_foods;
+
+create policy custom_foods_read_all on public.custom_foods
+  for select using (auth.uid() is not null);
+create policy custom_foods_insert_own on public.custom_foods
+  for insert with check (user_id = auth.uid());
+create policy custom_foods_update_own on public.custom_foods
+  for update using (user_id = auth.uid()) with check (user_id = auth.uid());
+create policy custom_foods_delete_own on public.custom_foods
+  for delete using (user_id = auth.uid());
+
+drop policy if exists daily_biometrics_self on public.daily_biometrics;
+create policy daily_biometrics_self on public.daily_biometrics
   for all using (user_id = auth.uid()) with check (user_id = auth.uid());

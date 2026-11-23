@@ -1,5 +1,5 @@
-import { Suspense } from 'react'
-import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { Suspense, useEffect, useRef, useState } from 'react'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { cn, todayISO } from '@/lib/utils'
 import { useAuth } from '@/providers/auth-provider'
 import { useProfile } from '@/hooks/use-profile'
@@ -8,19 +8,25 @@ import { Pending } from '@/components/ui/pending'
 import { PageSpinner } from '@/components/ui/spinner'
 import { ErrorBoundary } from '@/components/ui/error-boundary'
 import { OnboardingDialog } from '@/components/onboarding/onboarding-dialog'
-import { IconCheckCircle, IconChevronDown, IconFootsteps } from '@/components/icons'
+import {
+  IconCheckCircle,
+  IconChevronDown,
+  IconFootsteps,
+  IconLogOut,
+  IconSettings,
+} from '@/components/icons'
 
 const nav = [
   { to: '/', label: 'Today', end: true },
   { to: '/history', label: 'History' },
   { to: '/stats', label: 'Stats' },
   { to: '/energy', label: 'Energy' },
+  { to: '/weight', label: 'Weight' },
   { to: '/exercises', label: 'Exercises' },
-  { to: '/settings', label: 'Settings' },
 ]
 
 export function AppShell() {
-  const { user } = useAuth()
+  const { user, signOut } = useAuth()
   const { data: profile } = useProfile()
   const location = useLocation()
   const today = todayISO()
@@ -40,13 +46,14 @@ export function AppShell() {
       <header className="sticky top-0 z-30 w-full bg-surface/95 backdrop-blur-md border-b border-outline-variant">
         <div className="h-14 max-w-[1120px] mx-auto px-4 md:px-8 flex items-center justify-between gap-3">
           <NavLink to="/" className="flex items-center gap-2 shrink-0">
-            <div className="h-7 w-7 rounded bg-primary-container text-on-primary flex items-center justify-center text-[11px] font-bold tracking-wider">
-              RS
-            </div>
+            <img
+              src="/favicon_io/android-chrome-192x192.png"
+              alt=""
+              width={28}
+              height={28}
+              className="h-7 w-7 rounded"
+            />
             <span className="font-headline-sm tracking-tight">RepSets</span>
-            <span className="hidden sm:inline-flex px-1.5 py-0.5 rounded bg-surface-container font-data-sm text-outline border border-outline-variant text-[10px]">
-              v1.0
-            </span>
           </NavLink>
 
           <nav className="hidden md:flex items-center gap-1">
@@ -77,20 +84,11 @@ export function AppShell() {
                 <span>K</span>
               </div>
             </Pending>
-            <div className="flex items-center gap-1 cursor-pointer">
-              {profile?.avatar_url ? (
-                <img
-                  src={profile.avatar_url}
-                  alt=""
-                  className="w-8 h-8 rounded-full object-cover border border-outline-variant"
-                />
-              ) : (
-                <div className="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed text-xs font-semibold flex items-center justify-center border border-outline-variant">
-                  {initials}
-                </div>
-              )}
-              <IconChevronDown className="h-4 w-4 text-outline hidden sm:block" />
-            </div>
+            <ProfileMenu
+              profile={profile}
+              initials={initials}
+              onSignOut={signOut}
+            />
           </div>
         </div>
       </header>
@@ -137,13 +135,98 @@ export function AppShell() {
       </nav>
 
       <footer className="hidden md:block w-full border-t border-outline-variant bg-surface-container-low">
-        <div className="max-w-[1120px] mx-auto px-8 py-4 flex items-center justify-between text-outline font-label-sm">
+        <div className="max-w-[1120px] mx-auto px-8 py-4 flex items-center text-outline font-label-sm">
           <span>RepSets Archival Training Log</span>
-          <span>Local Precision · Zero Latency</span>
         </div>
       </footer>
 
       <OnboardingDialog />
+    </div>
+  )
+}
+
+function ProfileMenu({ profile, initials, onSignOut }) {
+  const [open, setOpen] = useState(false)
+  const navigate = useNavigate()
+  const wrapRef = useRef(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onDocClick = (e) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false)
+    }
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('mousedown', onDocClick)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDocClick)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  const go = (to) => {
+    setOpen(false)
+    navigate(to)
+  }
+
+  const handleSignOut = () => {
+    setOpen(false)
+    onSignOut()
+  }
+
+  return (
+    <div ref={wrapRef} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        className="flex items-center gap-1 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        {profile?.avatar_url ? (
+          <img
+            src={profile.avatar_url}
+            alt=""
+            className="w-8 h-8 rounded-full object-cover border border-outline-variant"
+          />
+        ) : (
+          <div className="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed text-xs font-semibold flex items-center justify-center border border-outline-variant">
+            {initials}
+          </div>
+        )}
+        <IconChevronDown
+          className={cn(
+            'h-4 w-4 text-outline hidden sm:block transition-transform',
+            open && 'rotate-180',
+          )}
+        />
+      </button>
+
+      {open ? (
+        <div
+          role="menu"
+          className="absolute right-0 top-full mt-2 w-44 rounded-lg border border-outline-variant bg-surface-container-lowest shadow-lg py-1 z-40"
+        >
+          <button
+            role="menuitem"
+            onClick={() => go('/settings')}
+            className="w-full flex items-center gap-2 px-3 py-2 font-label-md text-on-surface hover:bg-surface-container-high text-left"
+          >
+            <IconSettings className="h-4 w-4 text-on-surface-variant" />
+            Profile
+          </button>
+          <button
+            role="menuitem"
+            onClick={handleSignOut}
+            className="w-full flex items-center gap-2 px-3 py-2 font-label-md text-error hover:bg-surface-container-high text-left"
+          >
+            <IconLogOut className="h-4 w-4" />
+            Sign out
+          </button>
+        </div>
+      ) : null}
     </div>
   )
 }

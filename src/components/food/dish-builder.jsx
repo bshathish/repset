@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
-import { IconPlus, IconSearch, IconUtensils, IconX } from '@/components/icons'
+import { Dialog } from '@/components/ui/dialog'
+import { IconPlus, IconPlusCircle, IconSearch, IconTrash, IconUtensils, IconX } from '@/components/icons'
 import { cn } from '@/lib/utils'
 import {
   computeItem,
@@ -9,6 +10,20 @@ import {
   searchFoods,
   UNIT_LABEL,
 } from '@/lib/food-db'
+import {
+  useAddCustomFood,
+  useCustomFoods,
+  useDeleteCustomFood,
+} from '@/hooks/use-custom-foods'
+
+const UNIT_OPTIONS = [
+  { value: 'g', label: 'grams (per 100 g)' },
+  { value: 'ml', label: 'millilitres (per 100 ml)' },
+  { value: 'piece', label: 'piece (per 1 piece)' },
+  { value: 'cup', label: 'cup (per 1 cup)' },
+  { value: 'tbsp', label: 'tablespoon (per 1 tbsp)' },
+  { value: 'tsp', label: 'teaspoon (per 1 tsp)' },
+]
 
 /**
  * Lets the user build a meal from the food database (or add a custom item),
@@ -21,10 +36,13 @@ export function DishBuilder({ onSubmit, submitting }) {
   const [picked, setPicked] = useState(null)
   const [qty, setQty] = useState('')
   const [showDropdown, setShowDropdown] = useState(false)
-  const [showCustom, setShowCustom] = useState(false)
+  const [libraryOpen, setLibraryOpen] = useState(false)
   const inputRef = useRef(null)
 
-  const matches = useMemo(() => searchFoods(query, 6), [query])
+  const { data: customFoods = [] } = useCustomFoods()
+  const addCustomFood = useAddCustomFood()
+
+  const matches = useMemo(() => searchFoods(query, 6, customFoods), [query, customFoods])
 
   const totals = useMemo(
     () =>
@@ -73,25 +91,6 @@ export function DishBuilder({ onSubmit, submitting }) {
     inputRef.current?.focus()
   }
 
-  const addCustomItem = ({ name, kcal, protein, carbs, fat }) => {
-    setItems((xs) => [
-      ...xs,
-      {
-        key: `custom-${Date.now()}`,
-        foodId: null,
-        name,
-        qty: 1,
-        unit: 'piece',
-        pieceLabel: 'item',
-        kcal,
-        protein,
-        carbs,
-        fat,
-      },
-    ])
-    setShowCustom(false)
-  }
-
   const removeItem = (key) => setItems((xs) => xs.filter((x) => x.key !== key))
 
   const save = () => {
@@ -114,6 +113,12 @@ export function DishBuilder({ onSubmit, submitting }) {
     setMealName(defaultMealName())
   }
 
+  const handleSaveNewFood = async (payload) => {
+    const saved = await addCustomFood.mutateAsync(payload)
+    pickFood(saved)
+    setLibraryOpen(false)
+  }
+
   return (
     <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant flex flex-col gap-3">
       <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -123,12 +128,23 @@ export function DishBuilder({ onSubmit, submitting }) {
             Dish Builder
           </span>
         </div>
-        <input
-          value={mealName}
-          onChange={(e) => setMealName(e.target.value)}
-          placeholder="Meal name (e.g. Breakfast)"
-          className="h-8 px-3 rounded bg-surface-container-lowest border border-outline-variant font-label-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container transition-colors min-w-[160px]"
-        />
+        <div className="flex items-center gap-2 flex-wrap">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setLibraryOpen(true)}
+            title="Add a new food (with full nutrients) to your personal library"
+          >
+            <IconPlusCircle className="h-3.5 w-3.5" />
+            New food
+          </Button>
+          <input
+            value={mealName}
+            onChange={(e) => setMealName(e.target.value)}
+            placeholder="Meal name (e.g. Breakfast)"
+            className="h-8 px-3 rounded bg-surface-container-lowest border border-outline-variant font-label-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container transition-colors min-w-[160px]"
+          />
+        </div>
       </div>
 
       <div className="relative">
@@ -142,7 +158,6 @@ export function DishBuilder({ onSubmit, submitting }) {
                 setQuery(e.target.value)
                 setPicked(null)
                 setShowDropdown(true)
-                setShowCustom(false)
               }}
               onFocus={() => setShowDropdown(true)}
               onBlur={() => setTimeout(() => setShowDropdown(false), 150)}
@@ -152,7 +167,7 @@ export function DishBuilder({ onSubmit, submitting }) {
                   else if (picked) addItem()
                 }
               }}
-              placeholder="Search food (e.g. roasted channa, curd, egg…)"
+              placeholder="Search food (e.g. roasted channa, pulao, curd, egg…)"
               className="w-full h-9 pl-9 pr-3 rounded-lg bg-surface-container-lowest border border-outline-variant font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container transition-colors"
             />
           </div>
@@ -195,11 +210,18 @@ export function DishBuilder({ onSubmit, submitting }) {
                   className="w-full text-left px-3 py-2 rounded hover:bg-surface-container-low transition-colors flex items-center justify-between gap-3"
                 >
                   <div className="flex flex-col min-w-0">
-                    <span className="font-label-md text-on-surface truncate">{f.name}</span>
+                    <span className="font-label-md text-on-surface truncate flex items-center gap-1.5">
+                      {f.name}
+                      {f.custom ? (
+                        <span className="px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant text-[9px] font-data-sm uppercase tracking-wider">
+                          {f.ownedByViewer ? 'Mine' : 'Shared'}
+                        </span>
+                      ) : null}
+                    </span>
                     <span className="font-label-sm text-outline">{f.category}</span>
                   </div>
                   <span className="font-data-sm text-outline shrink-0">
-                    {f.per.kcal} kcal /{' '}
+                    {Math.round(f.per.kcal)} kcal /{' '}
                     {f.unit === 'g' || f.unit === 'ml' ? `100${f.unit}` : f.unit}
                   </span>
                 </button>
@@ -210,7 +232,7 @@ export function DishBuilder({ onSubmit, submitting }) {
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => {
                   setShowDropdown(false)
-                  setShowCustom(true)
+                  setLibraryOpen(true)
                 }}
                 className="w-full text-left px-3 py-2 rounded hover:bg-surface-container-low transition-colors flex items-center justify-between gap-2"
               >
@@ -218,15 +240,13 @@ export function DishBuilder({ onSubmit, submitting }) {
                   No match for “{query}”
                 </span>
                 <span className="font-label-md text-primary-container">
-                  + Add as custom item
+                  + Add to my library
                 </span>
               </button>
             )}
           </div>
         ) : null}
       </div>
-
-      {showCustom ? <CustomItemForm initialName={query} onAdd={addCustomItem} onCancel={() => setShowCustom(false)} /> : null}
 
       {items.length === 0 ? (
         <div className="rounded-lg border border-dashed border-outline-variant py-4 px-3 text-center">
@@ -286,95 +306,295 @@ export function DishBuilder({ onSubmit, submitting }) {
           Save meal
         </Button>
       </div>
+
+      <FoodLibraryDialog
+        open={libraryOpen}
+        onClose={() => setLibraryOpen(false)}
+        initialName={query}
+        onSave={handleSaveNewFood}
+        saving={addCustomFood.isPending}
+      />
     </div>
   )
 }
 
-function CustomItemForm({ initialName, onAdd, onCancel }) {
-  const [name, setName] = useState(initialName ?? '')
+function FoodLibraryDialog({ open, onClose, initialName, onSave, saving }) {
+  const { data: customFoods = [] } = useCustomFoods()
+  const removeFood = useDeleteCustomFood()
+
+  const [name, setName] = useState('')
+  const [aliases, setAliases] = useState('')
+  const [category, setCategory] = useState('')
+  const [unit, setUnit] = useState('g')
   const [kcal, setKcal] = useState('')
-  const [p, setP] = useState('')
-  const [c, setC] = useState('')
-  const [f, setF] = useState('')
+  const [protein, setProtein] = useState('')
+  const [carbs, setCarbs] = useState('')
+  const [fat, setFat] = useState('')
+  const [pieceGrams, setPieceGrams] = useState('')
+  const [defaultQty, setDefaultQty] = useState('')
+  const [error, setError] = useState('')
 
-  const canAdd = name.trim() && Number.isFinite(parseInt(kcal, 10))
+  useEffect(() => {
+    if (open) {
+      setName(initialName ?? '')
+      setAliases('')
+      setCategory('')
+      setUnit('g')
+      setKcal('')
+      setProtein('')
+      setCarbs('')
+      setFat('')
+      setPieceGrams('')
+      setDefaultQty('')
+      setError('')
+    }
+  }, [open, initialName])
 
-  const add = (e) => {
+  const perUnitLabel =
+    unit === 'g' ? 'per 100 g' : unit === 'ml' ? 'per 100 ml' : `per 1 ${UNIT_LABEL[unit] ?? unit}`
+
+  const submit = async (e) => {
     e.preventDefault()
-    if (!canAdd) return
-    onAdd({
-      name: name.trim(),
-      kcal: parseInt(kcal, 10),
-      protein: p === '' ? 0 : parseFloat(p),
-      carbs: c === '' ? 0 : parseFloat(c),
-      fat: f === '' ? 0 : parseFloat(f),
-    })
+    setError('')
+    const trimmed = name.trim()
+    const kcalNum = parseFloat(kcal)
+    if (!trimmed) return setError('Name is required.')
+    if (!Number.isFinite(kcalNum) || kcalNum < 0) return setError('Enter a valid kcal value.')
+    try {
+      await onSave({
+        name: trimmed,
+        aliases: aliases
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean),
+        category: category.trim() || null,
+        unit,
+        kcal: kcalNum,
+        protein: protein === '' ? 0 : parseFloat(protein) || 0,
+        carbs: carbs === '' ? 0 : parseFloat(carbs) || 0,
+        fat: fat === '' ? 0 : parseFloat(fat) || 0,
+        pieceGrams:
+          unit !== 'g' && unit !== 'ml' && pieceGrams !== ''
+            ? parseFloat(pieceGrams) || null
+            : null,
+        defaultQty: defaultQty === '' ? null : parseFloat(defaultQty) || null,
+      })
+    } catch (err) {
+      setError(err?.message ?? 'Could not save food.')
+    }
   }
 
   return (
-    <form
-      onSubmit={add}
-      className="p-3 rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-2"
+    <Dialog
+      open={open}
+      onClose={onClose}
+      title="Add food to the shared library"
+      description="Foods you save appear in search for everyone — add pulao, biryani, your protein shake, anything."
+      tag="Dish Builder"
     >
-      <div className="flex items-center justify-between">
-        <span className="font-label-sm text-outline uppercase tracking-wider">
-          Custom item (not in the database)
-        </span>
-        <button
-          type="button"
-          onClick={onCancel}
-          className="text-outline hover:text-on-surface"
-          aria-label="Cancel"
-        >
-          <IconX className="h-4 w-4" />
-        </button>
-      </div>
-      <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
-        <input
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="Item name"
-          className="sm:col-span-5 h-9 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container transition-colors"
-        />
-        <input
-          type="number"
-          value={kcal}
-          onChange={(e) => setKcal(e.target.value)}
-          placeholder="kcal"
-          className="sm:col-span-2 h-9 px-2 rounded-lg bg-surface-container-lowest border border-outline-variant font-data-md text-on-surface placeholder:text-outline text-center focus:outline-none focus:border-primary-container transition-colors"
-        />
-        <input
-          type="number"
-          value={p}
-          onChange={(e) => setP(e.target.value)}
-          placeholder="P"
-          className="sm:col-span-1 h-9 px-1 rounded-lg bg-surface-container-lowest border border-outline-variant font-data-md text-on-surface placeholder:text-outline text-center focus:outline-none focus:border-primary-container transition-colors"
-        />
-        <input
-          type="number"
-          value={c}
-          onChange={(e) => setC(e.target.value)}
-          placeholder="C"
-          className="sm:col-span-1 h-9 px-1 rounded-lg bg-surface-container-lowest border border-outline-variant font-data-md text-on-surface placeholder:text-outline text-center focus:outline-none focus:border-primary-container transition-colors"
-        />
-        <input
-          type="number"
-          value={f}
-          onChange={(e) => setF(e.target.value)}
-          placeholder="F"
-          className="sm:col-span-1 h-9 px-1 rounded-lg bg-surface-container-lowest border border-outline-variant font-data-md text-on-surface placeholder:text-outline text-center focus:outline-none focus:border-primary-container transition-colors"
-        />
-        <Button
-          type="submit"
-          variant="primary"
-          size="sm"
-          disabled={!canAdd}
-          className={cn('sm:col-span-2 w-full')}
-        >
-          <IconPlus className="h-3.5 w-3.5" />
-          Add
-        </Button>
-      </div>
-    </form>
+      <form onSubmit={submit} className="flex flex-col gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <Field label="Name" required>
+            <input
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="e.g. Veg pulao"
+              className={inputClass}
+              autoFocus
+            />
+          </Field>
+          <Field label="Category" hint="Optional, e.g. Rice, Dal, Snack">
+            <input
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              placeholder="Rice"
+              className={inputClass}
+            />
+          </Field>
+        </div>
+
+        <Field label="Aliases" hint="Comma-separated extra search names (optional)">
+          <input
+            value={aliases}
+            onChange={(e) => setAliases(e.target.value)}
+            placeholder="pulav, pilaf, veg pulao"
+            className={inputClass}
+          />
+        </Field>
+
+        <Field label="Unit" hint={`Nutrients below are ${perUnitLabel}`}>
+          <select
+            value={unit}
+            onChange={(e) => setUnit(e.target.value)}
+            className={inputClass}
+          >
+            {UNIT_OPTIONS.map((u) => (
+              <option key={u.value} value={u.value}>
+                {u.label}
+              </option>
+            ))}
+          </select>
+        </Field>
+
+        <div className="rounded-lg border border-outline-variant bg-surface-container-lowest p-3 flex flex-col gap-2">
+          <div className="flex items-center justify-between">
+            <span className="font-label-sm text-outline uppercase tracking-wider">
+              Nutrition
+            </span>
+            <span className="font-data-sm text-outline">{perUnitLabel}</span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <Field label="kcal" required>
+              <input
+                type="number"
+                inputMode="decimal"
+                step="0.1"
+                value={kcal}
+                onChange={(e) => setKcal(e.target.value)}
+                placeholder="e.g. 170"
+                className={inputClass}
+              />
+            </Field>
+            <Field label="Protein (g)">
+              <input
+                type="number"
+                inputMode="decimal"
+                step="0.1"
+                value={protein}
+                onChange={(e) => setProtein(e.target.value)}
+                className={inputClass}
+              />
+            </Field>
+            <Field label="Carbs (g)">
+              <input
+                type="number"
+                inputMode="decimal"
+                step="0.1"
+                value={carbs}
+                onChange={(e) => setCarbs(e.target.value)}
+                className={inputClass}
+              />
+            </Field>
+            <Field label="Fat (g)">
+              <input
+                type="number"
+                inputMode="decimal"
+                step="0.1"
+                value={fat}
+                onChange={(e) => setFat(e.target.value)}
+                className={inputClass}
+              />
+            </Field>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {unit !== 'g' && unit !== 'ml' ? (
+            <Field label="Piece weight (g)" hint="Informational, e.g. 150 g per cup">
+              <input
+                type="number"
+                inputMode="decimal"
+                step="0.1"
+                value={pieceGrams}
+                onChange={(e) => setPieceGrams(e.target.value)}
+                className={inputClass}
+              />
+            </Field>
+          ) : null}
+          <Field
+            label="Default quantity"
+            hint={`Pre-filled in search, in ${unit === 'g' || unit === 'ml' ? unit : unit + 's'}`}
+          >
+            <input
+              type="number"
+              inputMode="decimal"
+              step="0.1"
+              value={defaultQty}
+              onChange={(e) => setDefaultQty(e.target.value)}
+              placeholder={unit === 'g' || unit === 'ml' ? '150' : '1'}
+              className={inputClass}
+            />
+          </Field>
+        </div>
+
+        {error ? (
+          <div className="font-label-sm text-tertiary-500 bg-tertiary-fixed/40 border border-[color:var(--color-tertiary-200)] rounded-lg px-3 py-2">
+            {error}
+          </div>
+        ) : null}
+
+        <div className="flex items-center justify-end gap-2 pt-1">
+          <Button type="button" variant="ghost" onClick={onClose} disabled={saving}>
+            Cancel
+          </Button>
+          <Button type="submit" variant="primary" loading={saving}>
+            <IconPlus className="h-3.5 w-3.5" />
+            Save food
+          </Button>
+        </div>
+
+        {customFoods.length ? (
+          <div className="pt-4 border-t border-outline-variant flex flex-col gap-2">
+            <div className="flex items-center justify-between">
+              <span className="font-label-sm text-outline uppercase tracking-wider">
+                Shared library ({customFoods.length})
+              </span>
+            </div>
+            <div className="flex flex-col gap-1 max-h-48 overflow-y-auto">
+              {customFoods.map((f) => (
+                <div
+                  key={f.id}
+                  className="group flex items-center justify-between gap-2 px-2.5 py-1.5 rounded bg-surface-container-lowest border border-outline-variant"
+                >
+                  <div className="flex flex-col min-w-0">
+                    <span className="font-label-md text-on-surface truncate flex items-center gap-1.5">
+                      {f.name}
+                      {f.ownedByViewer ? (
+                        <span className="px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant text-[9px] font-data-sm uppercase tracking-wider">
+                          Mine
+                        </span>
+                      ) : null}
+                    </span>
+                    <span className="font-label-sm text-outline">
+                      {f.category} · {Math.round(f.per.kcal)} kcal /{' '}
+                      {f.unit === 'g' || f.unit === 'ml' ? `100${f.unit}` : f.unit}
+                    </span>
+                  </div>
+                  {f.ownedByViewer ? (
+                    <button
+                      type="button"
+                      onClick={() => removeFood.mutate(f.rowId)}
+                      className="opacity-40 group-hover:opacity-100 p-1 rounded text-outline hover:text-tertiary-500 transition-colors"
+                      aria-label={`Remove ${f.name}`}
+                    >
+                      <IconTrash className="h-3.5 w-3.5" />
+                    </button>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
+      </form>
+    </Dialog>
+  )
+}
+
+const inputClass = cn(
+  'w-full h-9 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant',
+  'font-body-md text-on-surface placeholder:text-outline',
+  'focus:outline-none focus:border-primary-container transition-colors',
+)
+
+function Field({ label, hint, required, children }) {
+  return (
+    <label className="flex flex-col gap-1 min-w-0">
+      <span className="font-label-sm text-on-surface-variant">
+        {label}
+        {required ? <span className="text-tertiary-500 ml-0.5">*</span> : null}
+      </span>
+      {children}
+      {hint ? <span className="font-label-sm text-outline text-[11px]">{hint}</span> : null}
+    </label>
   )
 }

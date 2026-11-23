@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { IconPlus } from '@/components/icons'
-import { useAddExercise, useExerciseNameSuggestions } from '@/hooks/use-workouts'
+import { newId, useAddExercise, useExerciseNameSuggestions } from '@/hooks/use-workouts'
 
 const PLACEHOLDERS = {
   chest: 'Bench Press',
@@ -28,10 +28,8 @@ export function AddExercise({ date, muscleGroup }) {
   const submit = (value) => {
     const v = (value ?? name).trim()
     if (!v) return
-    add.mutate(
-      { name: v, muscleGroup: muscleGroup ?? null },
-      { onSuccess: () => setName('') },
-    )
+    setName('')
+    add.mutate({ id: newId(), name: v, muscleGroup: muscleGroup ?? null })
   }
 
   return (

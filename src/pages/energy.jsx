@@ -536,12 +536,6 @@ export default function EnergyPage() {
             </Link>
           </span>
         </div>
-        <div className="flex items-center gap-3 font-data-sm shrink-0">
-          <span className="flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-secondary" />
-            Live from Supabase
-          </span>
-        </div>
       </div>
     </div>
   )

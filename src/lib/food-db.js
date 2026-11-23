@@ -131,23 +131,30 @@ export function computeItem(food, qty) {
 /**
  * Loose match: splits the query into tokens and scores each food by how many
  * of its name/aliases tokens match. Best matches first.
+ *
+ * `extras` lets callers mix in additional foods (e.g. the user's saved custom
+ * library) without mutating FOODS. Custom foods are nudged ahead of built-ins
+ * on equal score so the user's own entries win.
  */
-export function searchFoods(query, limit = 8) {
+export function searchFoods(query, limit = 8, extras = []) {
+  const pool = extras.length ? [...extras, ...FOODS] : FOODS
   const q = (query ?? '').trim().toLowerCase()
   if (!q) {
-    // Return a small default list sorted alphabetically.
-    return FOODS.slice().sort((a, b) => a.name.localeCompare(b.name)).slice(0, limit)
+    return pool.slice().sort((a, b) => a.name.localeCompare(b.name)).slice(0, limit)
   }
   const tokens = q.split(/\s+/).filter(Boolean)
   const scored = []
-  for (const food of FOODS) {
+  for (const food of pool) {
     const haystack = [food.name, ...(food.aliases ?? [])].join(' ').toLowerCase()
     let score = 0
     for (const t of tokens) {
       if (haystack.includes(t)) score += 2
       if (food.name.toLowerCase().startsWith(t)) score += 3
     }
-    if (score > 0) scored.push({ food, score })
+    if (score > 0) {
+      if (food.custom) score += 0.5
+      scored.push({ food, score })
+    }
   }
   return scored.sort((a, b) => b.score - a.score).slice(0, limit).map((s) => s.food)
 }

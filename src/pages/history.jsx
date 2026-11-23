@@ -12,9 +12,10 @@ import {
 } from 'date-fns'
 import { useWorkoutsRange } from '@/hooks/use-workouts'
 import { useStepsRange } from '@/hooks/use-steps'
+import { useBiometricsForDate } from '@/hooks/use-biometrics'
 import { useProfile } from '@/hooks/use-profile'
 import { MUSCLE_GROUPS } from '@/components/workout/muscle-card'
-import { cn, displayWeight, formatDate } from '@/lib/utils'
+import { cn, displayWeight, formatDate, kgToLb } from '@/lib/utils'
 import { EmptyState } from '@/components/ui/empty'
 import { PageSpinner } from '@/components/ui/spinner'
 import { Pending } from '@/components/ui/pending'
@@ -334,12 +335,7 @@ export default function HistoryPage() {
                   })}
                 </div>
 
-                <Pending label="SESSION NOTES" className="mt-1">
-                  <div className="font-body-sm text-on-surface-variant bg-surface-container-low/50 p-3 rounded border border-outline-variant/40">
-                    <span className="font-medium text-on-surface">Athlete Log:</span>{' '}
-                    Qualitative session notes will show here once the schema supports them.
-                  </div>
-                </Pending>
+                <SessionLog date={selected} notes={selectedWorkout.notes} unit={unit} />
 
                 <div className="flex items-center justify-between pt-4">
                   <Pending inline label="EDIT">
@@ -362,20 +358,121 @@ export default function HistoryPage() {
             )}
           </div>
 
-          <Pending label="CSV EXPORT" className="mt-3">
-            <div className="flex items-center justify-between px-3 py-2.5 bg-surface-container-low rounded-lg border border-outline-variant text-outline font-data-sm">
-              <span>CSV Export Ready</span>
-              <button
-                disabled
-                className="text-on-surface font-medium flex items-center gap-1 opacity-60 cursor-not-allowed"
-              >
-                <span>ledger_{selected ?? 'day'}.csv</span>
-                <IconDownload className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </Pending>
+          <div className="mt-3 flex items-center justify-between px-3 py-2.5 bg-surface-container-low rounded-lg border border-outline-variant text-outline font-data-sm">
+            <span>{selectedWorkout ? 'CSV Export Ready' : 'Select a day to export'}</span>
+            <button
+              onClick={() => selectedWorkout && downloadWorkoutCsv(selectedWorkout, unit)}
+              disabled={!selectedWorkout || selectedSetCount === 0}
+              className="text-on-surface font-medium flex items-center gap-1 hover:text-primary-container disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:text-on-surface transition-colors"
+            >
+              <span>ledger_{selected ?? 'day'}.csv</span>
+              <IconDownload className="h-3.5 w-3.5" />
+            </button>
+          </div>
         </aside>
       </div>
     </div>
   )
+}
+
+function SessionLog({ date, notes, unit }) {
+  const { data: bio } = useBiometricsForDate(date)
+
+  const hasBio =
+    bio &&
+    (bio.weight_kg != null ||
+      bio.body_fat_pct != null ||
+      bio.resting_hr_bpm != null ||
+      bio.sleep_hours != null ||
+      bio.soreness != null ||
+      bio.mood != null)
+  const hasNotes = notes && notes.trim() !== ''
+
+  if (!hasNotes && !hasBio) {
+    return (
+      <div className="font-body-sm text-outline bg-surface-container-low/50 p-3 rounded border border-outline-variant/40 border-dashed italic">
+        No notes or biometrics logged for this session. Add them on the Today page.
+      </div>
+    )
+  }
+
+  const displayWeightValue = (kg) => {
+    if (kg == null) return null
+    return unit === 'lb' ? `${(+kg * 2.2046).toFixed(1)} lb` : `${(+kg).toFixed(1)} kg`
+  }
+
+  return (
+    <div className="flex flex-col gap-2 mt-1">
+      {hasNotes ? (
+        <div className="font-body-sm text-on-surface-variant bg-surface-container-low/50 p-3 rounded border border-outline-variant/40 whitespace-pre-wrap">
+          <span className="font-medium text-on-surface">Athlete Log:</span>{' '}
+          {notes}
+        </div>
+      ) : null}
+
+      {hasBio ? (
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+          {bio.weight_kg != null ? (
+            <Stat label="Weight" value={displayWeightValue(bio.weight_kg)} />
+          ) : null}
+          {bio.body_fat_pct != null ? (
+            <Stat label="Body fat" value={`${bio.body_fat_pct}%`} />
+          ) : null}
+          {bio.resting_hr_bpm != null ? (
+            <Stat label="Rest HR" value={`${bio.resting_hr_bpm} bpm`} />
+          ) : null}
+          {bio.sleep_hours != null ? (
+            <Stat label="Sleep" value={`${bio.sleep_hours} h`} />
+          ) : null}
+          {bio.soreness != null ? <Stat label="Soreness" value={`${bio.soreness}/5`} /> : null}
+          {bio.mood != null ? <Stat label="Mood" value={`${bio.mood}/5`} /> : null}
+        </div>
+      ) : null}
+    </div>
+  )
+}
+
+function Stat({ label, value }) {
+  return (
+    <div className="flex flex-col bg-surface-container-low p-2 rounded">
+      <span className="font-label-sm text-outline uppercase tracking-wider text-[10px]">
+        {label}
+      </span>
+      <span className="font-data-md font-semibold text-on-surface mt-0.5">{value}</span>
+    </div>
+  )
+}
+
+function csvCell(v) {
+  if (v == null) return ''
+  const s = String(v)
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
+}
+
+function downloadWorkoutCsv(workout, unit) {
+  const toW = (kg) => (kg == null ? '' : unit === 'kg' ? kg : kgToLb(kg))
+  const header = ['date', 'exercise', 'muscle_group', 'set', 'reps', `weight_${unit}`, `volume_${unit}`]
+  const rows = [header]
+  for (const ex of workout.exercises) {
+    if (ex.sets.length === 0) {
+      rows.push([workout.date, ex.name, ex.muscle_group ?? '', '', '', '', ''])
+      continue
+    }
+    ex.sets.forEach((s, i) => {
+      const w = toW(s.weight_kg)
+      const volume = s.weight_kg == null ? '' : toW(s.weight_kg * s.reps)
+      rows.push([workout.date, ex.name, ex.muscle_group ?? '', i + 1, s.reps, w, volume])
+    })
+  }
+  if (workout.notes) rows.push([], ['notes', workout.notes])
+  const csv = rows.map((r) => r.map(csvCell).join(',')).join('\r\n')
+  const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `ledger_${workout.date}.csv`
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 0)
 }

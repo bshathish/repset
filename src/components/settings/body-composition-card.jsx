@@ -22,7 +22,7 @@ export function BodyCompositionCard() {
   const [height, setHeight] = useState(profile?.height_cm ?? '')
   const [weight, setWeight] = useState(() => {
     if (profile?.weight_kg == null) return ''
-    return unit === 'kg' ? profile.weight_kg : kgToLbUtil(profile.weight_kg)
+    return unit === 'kg' ? profile.weight_kg : kgToLb(profile.weight_kg)
   })
   const [bodyFat, setBodyFat] = useState(profile?.body_fat_pct ?? '')
   const [goal, setGoal] = useState(profile?.activity_goal ?? 'maintain')
@@ -35,7 +35,7 @@ export function BodyCompositionCard() {
     setHeight(profile.height_cm ?? '')
     setWeight(() => {
       if (profile.weight_kg == null) return ''
-      return unit === 'kg' ? profile.weight_kg : kgToLbUtil(profile.weight_kg)
+      return unit === 'kg' ? profile.weight_kg : kgToLb(profile.weight_kg)
     })
     setBodyFat(profile.body_fat_pct ?? '')
     setGoal(profile.activity_goal ?? 'maintain')
@@ -45,7 +45,7 @@ export function BodyCompositionCard() {
   const parsedWeightKg = useMemo(() => {
     const n = parseFloat(weight)
     if (!Number.isFinite(n) || n <= 0) return null
-    return unit === 'kg' ? n : lbToKgUtil(n)
+    return unit === 'kg' ? n : lbToKg(n)
   }, [weight, unit])
 
   const previewProfile = {

@@ -11,6 +11,7 @@ const HistoryPage = lazy(() => import('@/pages/history'))
 const StatsPage = lazy(() => import('@/pages/stats'))
 const EnergyPage = lazy(() => import('@/pages/energy'))
 const ExercisesPage = lazy(() => import('@/pages/exercises'))
+const WeightPage = lazy(() => import('@/pages/weight'))
 const SettingsPage = lazy(() => import('@/pages/settings'))
 
 function App() {
@@ -34,6 +35,7 @@ function App() {
               <Route path="stats" element={<StatsPage />} />
               <Route path="energy" element={<EnergyPage />} />
               <Route path="exercises" element={<ExercisesPage />} />
+              <Route path="weight" element={<WeightPage />} />
               <Route path="settings" element={<SettingsPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>

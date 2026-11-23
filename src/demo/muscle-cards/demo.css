@@ -1,0 +1,5 @@
+/* Demo-only stylesheet. Throwaway: delete src/demo/ once a direction is picked. */
+@import '../../index.css';
+
+/* Make sure Tailwind scans this folder even on a dev server started before it existed. */
+@source '.';

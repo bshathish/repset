@@ -1,0 +1,155 @@
+/* Today page muscle register (muscle-log.jsx) + session ledger. Layout grids and a few short, non-looping motions.
+   These rules are unlayered, so they beat Tailwind utilities: never pair a class here that sets
+   `display` with a Tailwind display utility on the same element. */
+
+/* ---------------------------------------------------------------- register rows */
+
+/* Phone: two deliberate lines — name / sets, then the 14-day trace / recency. */
+.c-reg-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 1rem;
+  grid-template-areas:
+    'name  today chev'
+    'trace last  chev';
+  column-gap: 0.75rem;
+  row-gap: 0.5rem;
+  align-items: center;
+}
+.c-a-name { grid-area: name; }
+.c-a-trace { grid-area: trace; }
+.c-a-last { grid-area: last; }
+.c-a-today { grid-area: today; }
+.c-a-ref { grid-area: ref; display: none; }
+.c-a-chev { grid-area: chev; }
+
+/* 14 cells × 12px + 13 gaps × 3px + 4px week break. */
+.c-reg-row { --c-trace-w: 211px; }
+
+@media (min-width: 640px) {
+  .c-reg-row {
+    grid-template-columns: minmax(7.5rem, 1fr) var(--c-trace-w) 5.5rem 5.5rem 1rem;
+    grid-template-areas: 'name trace last today chev';
+    column-gap: 1.25rem;
+  }
+}
+/* 640–679px: those columns need ~29px more than the row has, which clipped the chevron. */
+@media (min-width: 640px) and (max-width: 679.98px) {
+  .c-reg-row {
+    grid-template-columns: minmax(6.5rem, 1fr) var(--c-trace-w) 5.5rem 5.5rem 1rem;
+    column-gap: 1rem;
+  }
+}
+@media (min-width: 1024px) {
+  .c-reg-row {
+    grid-template-columns: minmax(8rem, 11rem) var(--c-trace-w) 6rem 6.5rem minmax(8rem, 1fr) 1rem;
+    grid-template-areas: 'name trace last today ref chev';
+    column-gap: 1.5rem;
+  }
+  .c-a-ref { display: block; }
+
+  /* Docked layout: the register shares the row with the session panel, so it drops "last top set". */
+  .c-docked .c-reg-row {
+    grid-template-columns: minmax(6.5rem, 1fr) var(--c-trace-w) 5.25rem 4.75rem 1rem;
+    grid-template-areas: 'name trace last today chev';
+    column-gap: 1rem;
+  }
+  .c-docked .c-a-ref { display: none; }
+}
+
+/* ---------------------------------------------------------------- session sheet */
+
+/* The sheet sizes its columns to its own width (inline band or docked panel), not the viewport. */
+.c-sheet { container: c-sheet / inline-size; }
+
+/* "Select a set to edit" only when it fits beside the ledger label without wrapping. */
+.c-hint { display: none; }
+@container c-sheet (min-width: 22rem) {
+  .c-hint { display: inline; }
+}
+
+@container c-sheet (min-width: 34rem) {
+  .c-summary {
+    grid-template-columns: auto 1fr 1fr 1fr;
+    align-items: end;
+    column-gap: 1.5rem;
+  }
+  .c-summary-trace { grid-column: auto; }
+}
+
+/* ---------------------------------------------------------------- set ledger */
+
+.c-set-grid {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 0.8fr) 2.5rem;
+  column-gap: 0.375rem;
+  align-items: center;
+}
+
+/* Next-set entry: three lines in a narrow sheet, one aligned row (+ tools line) in a wide one. */
+.c-entry {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    'set    prev   prev'
+    'fields fields fields'
+    'tools  tools  ok';
+  column-gap: 0.375rem;
+  row-gap: 0.5rem;
+  align-items: center;
+}
+.c-e-set { grid-area: set; }
+.c-e-prev { grid-area: prev; }
+.c-e-fields { grid-area: fields; }
+.c-e-tools { grid-area: tools; }
+.c-e-ok { grid-area: ok; }
+
+@container c-sheet (min-width: 34rem) {
+  .c-set-grid {
+    grid-template-columns: 2.75rem 6.25rem minmax(0, 1fr) minmax(0, 1fr) 3rem;
+    column-gap: 0.5rem;
+  }
+  .c-entry {
+    grid-template-columns: 2.75rem 6.25rem minmax(0, 1fr) minmax(0, 1fr) 3rem;
+    grid-template-areas:
+      'set prev  fields fields ok'
+      '.   tools tools  tools  .';
+    column-gap: 0.5rem;
+    row-gap: 0.375rem;
+  }
+}
+
+/* ---------------------------------------------------------------- motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  .c-row-in { animation: c-row-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .c-fade-late { animation: c-fade 320ms ease-out 140ms both; }
+  .c-fade { animation: c-fade 180ms ease-out both; }
+  .c-tick { display: inline-block; animation: c-tick 260ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .c-cell-in { animation: c-cell 360ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .c-drop { animation: c-drop 170ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .c-list-in > * {
+    animation: c-row-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--c-i, 0) * 35ms);
+  }
+}
+
+@keyframes c-row-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes c-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes c-tick {
+  from { opacity: 0; transform: translateY(40%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes c-cell {
+  0% { transform: scale(0.45); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes c-drop {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
