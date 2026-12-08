@@ -7,6 +7,7 @@ import { ErrorBoundary } from '@/components/ui/error-boundary'
 
 const LoginPage = lazy(() => import('@/pages/login'))
 const TodayPage = lazy(() => import('@/pages/today'))
+const PlanPage = lazy(() => import('@/pages/plan'))
 const HistoryPage = lazy(() => import('@/pages/history'))
 const StatsPage = lazy(() => import('@/pages/stats'))
 const EnergyPage = lazy(() => import('@/pages/energy'))
@@ -31,6 +32,7 @@ function App() {
           ) : (
             <Route element={<AppShell />}>
               <Route index element={<TodayPage />} />
+              <Route path="plan" element={<PlanPage />} />
               <Route path="history" element={<HistoryPage />} />
               <Route path="stats" element={<StatsPage />} />
               <Route path="energy" element={<EnergyPage />} />

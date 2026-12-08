@@ -18,6 +18,7 @@ import {
 
 const nav = [
   { to: '/', label: 'Today', end: true },
+  { to: '/plan', label: 'Plan' },
   { to: '/history', label: 'History' },
   { to: '/stats', label: 'Stats' },
   { to: '/energy', label: 'Energy' },
@@ -106,7 +107,7 @@ export function AppShell() {
       </main>
 
       <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface/95 backdrop-blur border-t border-outline-variant">
-        <div className="grid grid-cols-6">
+        <div className="grid grid-cols-7">
           {nav.map(({ to, label, end }) => (
             <NavLink
               key={to}

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { format, parseISO, subDays } from 'date-fns'
 import { supabase } from '@/lib/supabase'
+import { MUSCLE_KEYS } from '@/lib/muscles'
 import { useAuth } from '@/providers/auth-provider'
 
 async function fetchWorkoutFull(userId, date) {
@@ -101,7 +102,7 @@ export function useWorkoutsRange(fromISO, toISO) {
   })
 }
 
-async function ensureWorkoutForDate(userId, date) {
+export async function ensureWorkoutForDate(userId, date) {
   const { data: existing } = await supabase
     .from('workouts')
     .select('*')
@@ -144,7 +145,7 @@ const isTmp = (id) => typeof id === 'string' && id.startsWith('tmp-')
 /** Next free position (max + 1, not count — counts repeat a position after a delete). */
 const nextPosition = (rows) => rows.reduce((m, r) => Math.max(m, r.position ?? -1), -1) + 1
 
-async function nextPositionIn(table, column, value) {
+export async function nextPositionIn(table, column, value) {
   const { data, error } = await supabase
     .from(table)
     .select('position')
@@ -589,9 +590,6 @@ export function useExerciseYearSets(names, today) {
     },
   })
 }
-
-/** Matches the exercises.muscle_group check constraint in supabase/schema.sql. */
-const MUSCLE_KEYS = ['chest', 'shoulder', 'triceps', 'back', 'biceps', 'leg']
 
 /**
  * Exercise names used before, grouped by muscle group, most recent first — one cache entry for

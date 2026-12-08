@@ -130,6 +130,9 @@ export function stepLoadValue(cur, dir, step) {
 }
 export const fmtLoad = (kg, unit) => (kg == null ? 'BW' : String(toUnit(kg, unit)))
 export const fmtSet = (s, unit) => (s ? `${fmtLoad(s.weight_kg, unit)} × ${s.reps}` : '—')
+/** "60 × 12, 60 × 10" — lines only break between sets. */
+export const fmtSets = (sets, unit) =>
+  sets.map((s) => fmtSet(s, unit).replaceAll(' ', ' ')).join(', ')
 export const fmtVolume = (kg, unit) =>
   Math.round(unit === 'lb' ? kg * 2.2046226218 : kg).toLocaleString('en-US')
 

@@ -190,3 +190,45 @@ create policy custom_foods_delete_own on public.custom_foods
 drop policy if exists daily_biometrics_self on public.daily_biometrics;
 create policy daily_biometrics_self on public.daily_biometrics
   for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- WEEKLY PLAN (exercises planned ahead of time, per weekday and split; used by the Plan page)
+create table if not exists public.plan_exercises (
+  id            uuid primary key default gen_random_uuid(),
+  user_id       uuid not null references auth.users(id) on delete cascade,
+  day           smallint not null check (day between 1 and 7), -- 1 = Monday … 7 = Sunday
+  split         text not null,
+  name          text not null,
+  muscle_group  text check (muscle_group is null or muscle_group in ('chest','shoulder','triceps','back','biceps','leg')),
+  max_sets      int not null check (max_sets between 1 and 20),
+  max_reps      int not null check (max_reps between 1 and 100),
+  position      int not null default 0,
+  created_at    timestamptz not null default now()
+);
+-- Rep range floor and rest between sets. Null only on rows planned before these existed.
+alter table public.plan_exercises
+  add column if not exists min_reps int,
+  add column if not exists rest_seconds int check (rest_seconds is null or rest_seconds between 1 and 3600);
+alter table public.plan_exercises drop constraint if exists plan_exercises_min_reps_check;
+alter table public.plan_exercises add constraint plan_exercises_min_reps_check
+  check (min_reps is null or min_reps between 1 and max_reps);
+
+-- An exercise appears once per day + split.
+create unique index if not exists plan_exercises_unique_idx
+  on public.plan_exercises (user_id, day, lower(split), lower(name));
+
+-- Completing a planned exercise logs an ordinary exercise that points back at the plan.
+-- target_reps is the max reps at the time, so past differences survive later plan edits.
+-- Deleting a planned exercise keeps its logged workouts.
+alter table public.exercises
+  add column if not exists plan_exercise_id uuid references public.plan_exercises(id) on delete set null,
+  add column if not exists target_reps int check (target_reps is null or target_reps > 0);
+create index if not exists exercises_plan_idx on public.exercises (plan_exercise_id);
+
+alter table public.plan_exercises enable row level security;
+
+drop policy if exists plan_exercises_self on public.plan_exercises;
+create policy plan_exercises_self on public.plan_exercises
+  for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- Let the API see the new table and columns straight away.
+notify pgrst, 'reload schema';

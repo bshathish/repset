@@ -71,6 +71,29 @@ npm run dev
 
 Open <http://localhost:5173> and sign in with Google.
 
+### Weekly plan
+
+The Plan page lists exercises per weekday and split. Ticking one logs its sets to that day's workout. If you set up the database before this page existed, run `supabase/schema.sql` again (it is safe to re-run).
+
+**Import JSON** on that page takes a list like this:
+
+```json
+[
+  {
+    "exer": "Bench Press",
+    "split": "Push",
+    "day": "Monday",
+    "muscle": "chest",
+    "max_set": 4,
+    "min_rep": 8,
+    "max_rep": 12,
+    "rest_minute": 2
+  }
+]
+```
+
+`muscle` is `chest`, `shoulder`, `triceps`, `back`, `biceps`, `leg` or `other`. `day` can also be a list of days. For rest, use either `rest_minute` or `rest_seconds`.
+
 ### Steps tracking
 
 The 10k-steps card on Today is a manual tap toggle. The `daily_steps` table also has a `steps int` column reserved for a future companion app (e.g. a smartwatch/Android app that reads Health Connect and writes daily totals via the Supabase REST API). When `steps` is populated for a day, the Today card and Stats chart automatically switch to showing the actual count and progress toward 10k.
@@ -102,6 +125,7 @@ src/
   pages/
     login.jsx              Google sign-in
     today.jsx              log today's workout + steps
+    plan.jsx               weekly plan checklist + JSON import
     history.jsx            calendar + past workouts
     stats.jsx              30-day KPIs, volume chart, streak
     exercises.jsx          per-exercise history & PRs
